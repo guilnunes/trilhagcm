@@ -11,6 +11,29 @@ Regras deste arquivo:
 
 ---
 
+## 28/11/2026 (Chat, conta do Fred): lote 23, questões de provas anteriores da IBGP
+
+Notion: pendente
+
+Lote: 23 (questoes/23-ibgp-provas-anteriores.js)
+
+Total: 1081 questões (esp 189, leg 295, por 174, rl 149, inf 182, cg 92), +38
+
+Linha de registro: 28/11/2026 (Chat, conta do Fred): lote 23 com 38 questões de provas anteriores da IBGP (GCM Betim 2022, GCM Jacutinga 2019, Prefeitura de São João del-Rei 2021); total 1081
+
+O que foi feito:
+- Busca de provas anteriores na web. O site da IBGP só publica gabaritos dos concursos de guarda; os cadernos foram achados no acervo do PCI Concursos: Guarda Municipal de Betim/MG 2022, Guarda Municipal de Jacutinga/MG 2019 e três provas da Prefeitura de São João del-Rei/MG 2021 (Almoxarife, Técnico de Contabilidade e Advogado), todas com gabarito oficial pós-recurso.
+- Das cerca de 170 questões lidas, 38 entraram, reescritas com as palavras do app e com a fonte indicada (função PROVA). Ficaram de fora: questões de interpretação de texto, dados de Betim e Jacutinga, dados do IBGE que já mudaram, questões anuladas, leis alteradas depois da prova (improbidade antes de 2021) e perguntas que o banco já tinha (Google com sinal de menos, símbolos do Município, formas de provimento e movimentação da Lei 5.038, Win+D, F7, cor do uniforme, princípios da Lei 13.022, entre outras).
+- Lei Orgânica de São João del-Rei conferida no texto publicado (arts. 10, 52, 62 e 84). Art. 283 do CPP atualizado pela redação da Lei 13.964/2019.
+
+Gabaritos decididos: em "segundo dia depois de amanhã" vale a leitura do gabarito oficial (hoje + 3). Na questão da razão de plantas e animais, a ordem das alternativas da prova original estava trocada; no app a ordem segue o enunciado.
+
+Onde parou: provas da IBGP de outros cargos de guarda (Uberaba 2019 e Poços de Caldas 2025, por exemplo) não foram achadas com caderno público; podem entrar se aparecerem.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 28/11/2026 (Chat, conta do Fred): marcação das questões elaboradas para revisão
 
 Notion: pendente

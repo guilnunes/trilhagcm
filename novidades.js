@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 18, data: "28/11/2026", titulo: "+38 questões de provas anteriores da IBGP",
+    itens: [
+      "Provas da própria banca: Guarda Municipal de Betim (2022) e de Jacutinga (2019)",
+      "Prova da Prefeitura de São João del-Rei (2021): Lei Orgânica, Informática e Raciocínio Lógico",
+      "Constituição, CPP (prisão preventiva), DUDH, Pacto de San José e Polícia Federal",
+      "Raciocínio lógico no estilo IBGP: calendário, casa dos pombos, conjuntos e combinatória"
+    ],
+    total: 1081 },
   { id: 17, data: "28/11/2026", titulo: "+20 questões: todas as aulas do Vale cobertas",
     itens: [
       "Direitos Humanos: eficácia horizontal, Corte Interamericana, Conselho de Segurança e ADO 26",
