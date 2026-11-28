@@ -182,10 +182,10 @@ q("esp",2,"Improbidade administrativa (Lei 8.429/1992)",
 ["improb"],["va_k7QyWvZ57y"]);
 
 q("esp",2,"Improbidade administrativa (Lei 8.429/1992)",
-"Pela redação atual da Lei de Improbidade, a ação para aplicar as sanções prescreve em:",
-["5 anos do término do mandato.","8 anos, contados da ocorrência do fato ou, nas infrações permanentes, do dia em que cessou a permanência.","20 anos.","nunca, pois é imprescritível."],1,
-"Art. 23 (Lei 14.230/2021): 8 anos. A ação de RESSARCIMENTO ao erário por ato doloso de improbidade continua imprescritível, segundo o STF (tema 897).",
-"Sanções prescrevem em 8 anos; ressarcimento doloso é imprescritível.",
+"Pela redação atual da Lei de Improbidade, a condenação por ato que atenta contra os PRINCÍPIOS da administração (art. 11) pode levar a:",
+["suspensão dos direitos políticos por até 14 anos.","perda da função pública e suspensão dos direitos políticos.","multa civil de até 24 vezes a remuneração e proibição de contratar com o poder público por até 4 anos.","prisão de 2 a 4 anos."],2,
+"Desde a Lei 14.230/2021, o art. 12, III, prevê para o art. 11 só multa civil (até 24 vezes a remuneração) e proibição de contratar ou receber benefícios por até 4 anos. Suspensão dos direitos políticos ficou para enriquecimento ilícito (até 14 anos) e dano ao erário (até 12 anos). Improbidade não é crime: as sanções são civis e políticas.",
+"Art. 11 não suspende direitos políticos.",
 ["improb"],["va_k7QyWvZ57y"]);
 
 /* Aula do Vale: Estatuto da Pessoa Idosa, partes 04 e 05 */
