@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 16, data: "28/11/2026", titulo: "+42 questões de Informática, Português e Matemática",
+    itens: [
+      "Windows: Painel de Controle, Configurações, janelas, ferramentas e Explorador",
+      "Word, PowerPoint e Excel por guia: Referências, transições, PROCV e formatação condicional",
+      "Português: artigo, numeral, pronome, conjunção, verbos e redação oficial",
+      "Matemática e lógica: frações, conjuntos, MMC e MDC, combinatória e tabela-verdade"
+    ],
+    total: 1023 },
   { id: 15, data: "28/11/2026", titulo: "+54 questões ligadas às aulas do Vale",
     itens: [
       "Penal geral: tentativa, desistência, culpabilidade, concurso de pessoas, penas e multa",
