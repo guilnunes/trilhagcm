@@ -26,6 +26,7 @@ O login é só para separar o progresso de cada pessoa no aparelho. Não é segu
 | questoes/04-estrategia-penal.js | Lote 4: questões reais de Penal e Processo Penal (via Estratégia) |
 | questoes/99-links-vale.js | Liga cada questão à aula do Vale Concursos (sempre por último) |
 | novidades.js | Avisos de conteúdo novo, mostrados uma vez ao abrir o app |
+| REVISAO.md | Lista de conferência das questões elaboradas para o app (lotes 17 a 22) |
 | RELATORIOS.md | Relatório de cada sessão de publicação, para atualizar a página de status no Notion |
 | tools/build.py | Inclui os lotes de questoes/ no index.html e no sw.js e atualiza a versão do cache |
 | tools/extract.js | Script para colar no console de um PDF do Estratégia: extrai, divide e seleciona as questões |
@@ -55,6 +56,7 @@ q(materia, fase, "Tópico", "Enunciado", ["A", "B", "C", "D"], indiceCorreto,
 - Toda chave de lei (L) e de aula (E) precisa existir
 - Nenhum travessão (— ou –) em nenhum texto, inclusive em `novidades.js`
 - Lotes de questões reais (`*estrategia*`, `*ibgp*`) exigem `SRC("Banca, Cargo Órgão, Ano")` depois de cada questão; questões inéditas não entram
+- Questões elaboradas para o app (lotes 17 a 22, das aulas do Vale) levam a marca `revisar` e a fonte "aguardando revisão"; a lista de conferência fica em `REVISAO.md`. Questão nova elaborada para o app deve entrar com a mesma marca
 - Nenhuma questão com enunciado e alternativas idênticos a outra; parecidas demais geram aviso
 - A entrada mais nova de `novidades.js` fica no topo, com `id` maior e `total` igual ao total do banco
 - `index.html` e `sw.js` atualizados (`python3 tools/build.py`)
