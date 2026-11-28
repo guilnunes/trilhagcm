@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 17, data: "28/11/2026", titulo: "+20 questões: todas as aulas do Vale cobertas",
+    itens: [
+      "Direitos Humanos: eficácia horizontal, Corte Interamericana, Conselho de Segurança e ADO 26",
+      "Primeiros Socorros: RCP de qualidade, RCP infantil, convulsão e AVC",
+      "São João del-Rei: clima e relevo, IDHM, economia, áreas de risco e distritos",
+      "Estatuto dos Servidores (Lei 5.038): férias, quinquênio, licenças e prescrição"
+    ],
+    total: 1043 },
   { id: 16, data: "28/11/2026", titulo: "+42 questões de Informática, Português e Matemática",
     itens: [
       "Windows: Painel de Controle, Configurações, janelas, ferramentas e Explorador",

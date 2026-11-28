@@ -11,6 +11,28 @@ Regras deste arquivo:
 
 ---
 
+## 28/11/2026 (Chat, conta do Fred): lote 22, Direitos Humanos, Primeiros Socorros, Conhecimentos Gerais de SJDR e Lei 5.038 (aulas do Vale), fechamento
+
+Notion: pendente
+
+Total: 1043 questões (esp 188, leg 281, por 174, rl 132, inf 177, cg 91)
+
+Linha de registro: 28/11/2026 (Chat, conta do Fred): +20 questões para aulas do Vale (DH, Primeiros Socorros, CG de SJDR, Lei 5.038); todas as aulas do Vale cobertas; total 1043
+
+O que foi feito:
+- questoes/22-vale-dh-ps-cg-municipal.js (+20): Teoria Geral dos DH (eficácia horizontal), Convenção Americana (Comissão e Corte), Carta da ONU (Conselho de Segurança), PIDCP (direitos inderrogáveis), população LGBTQIA+ (ADO 26 e MI 4733); RCP de qualidade, RCP infantil (15:2), convulsão e AVC; símbolos municipais (art. 13 da CF), clima e relevo, IDHM, áreas de risco geológico, setores econômicos e distritos de São João del-Rei; Lei 5.038 (férias de 25 dias úteis, quinquênio sem limite, licença para interesses particulares, licença-prêmio e prescrição disciplinar).
+- Lei 5.038: texto lido na página oficial da Câmara Municipal, já com a redação da Lei 5.617/2019 (férias de 25 dias úteis e quinquênio sem limite).
+- Correção no lote 19: a questão de prescrição de 8 anos da Improbidade repetia uma questão antiga e foi trocada por outra sobre as sanções do art. 11 (sem suspensão de direitos políticos).
+- Novidade id 17.
+
+Resultado final do trabalho com o Vale: 212 das 213 aulas de conteúdo têm pelo menos uma questão ligada. A única sem questão é "Apresentação e Instruções Iniciais" (Conhecimentos Gerais), que não tem conteúdo de prova. 908 das 1043 questões abrem a aula exata do Vale; as demais (Atualidades, Backup, Nuvem, IA, Teams, Hardware e outros temas sem aula no Vale) abrem o módulo.
+
+Onde parou: trabalho com as aulas do Vale concluído.
+
+Problemas de configuração: o download direto do texto da Lei 5.038 pela área de trabalho é bloqueado; o texto foi lido pelo navegador, na própria página da Câmara.
+
+---
+
 ## 28/11/2026 (Chat, conta do Fred): lotes 20 e 21, Informática, Português, Raciocínio Lógico e Matemática (aulas do Vale)
 
 Notion: pendente
