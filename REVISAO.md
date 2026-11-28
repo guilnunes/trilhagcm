@@ -1,6 +1,6 @@
 # Questões para revisão
 
-Questões elaboradas para o app (lotes 17 a 22), a partir das aulas do Vale Concursos e do texto oficial das leis. Não são questões de prova. No app, elas mostram a fonte "Questão elaborada para o app a partir de aula do Vale Concursos e do texto oficial da lei; aguardando revisão".
+Questões elaboradas para o app (lotes 17 a 22), a partir das aulas do Vale Concursos e do texto oficial das leis. Não são questões de prova. A marca revisar fica só nos dados e não aparece no app.
 
 Como revisar: confira enunciado, alternativas, gabarito e comentário contra a lei citada. Se estiver certa, marque [x]. Se precisar corrigir, corrija no arquivo do lote e marque [x] com uma observação curta. Quando todas estiverem revisadas, a marca pode ser retirada no fim de questoes/22-vale-dh-ps-cg-municipal.js.
 
