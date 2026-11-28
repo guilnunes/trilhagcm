@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 15, data: "28/11/2026", titulo: "+54 questões ligadas às aulas do Vale",
+    itens: [
+      "Penal geral: tentativa, desistência, culpabilidade, concurso de pessoas, penas e multa",
+      "Dignidade sexual (penas atuais), paz pública, fé pública e prisão domiciliar",
+      "CF: art. 5º, concurso, acumulação, arts. 38 a 43; Administrativo: controle, responsabilidade e bens públicos",
+      "ECA, Improbidade, Pessoa Idosa, Desarmamento e Estatuto das Guardas"
+    ],
+    total: 981 },
   { id: 14, data: "28/11/2026", titulo: "+27 questões de Código Penal",
     itens: [
       "Homicídio, feminicídio e o novo vicaricídio (Lei 15.384/2026)",

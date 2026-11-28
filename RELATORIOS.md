@@ -11,6 +11,27 @@ Regras deste arquivo:
 
 ---
 
+## 28/11/2026 (Chat, conta do Fred): lotes 18 e 19, Penal geral, CPP, CF, Administrativo e leis federais (aulas do Vale)
+
+Notion: pendente
+
+Total: 981 questões (esp 179, leg 276, por 165, rl 121, inf 155, cg 85)
+
+Linha de registro: 28/11/2026 (Chat, conta do Fred): +54 questões para aulas do Vale (Penal geral, CPP, CF, Administrativo, leis federais); total 981
+
+O que foi feito:
+- questoes/18-vale-penal-geral.js (+24): aplicação da lei penal 03 e 04, culpabilidade, tentativa e crime impossível, desistência e arrependimento eficaz, arrependimento posterior, concurso de pessoas, penas e multa, dignidade sexual, paz pública, fé pública, prevaricação e prisão domiciliar do CPP.
+- questoes/19-vale-cf-adm-leis.js (+30): CF art. 5º parte 2, art. 37 partes 3 e 4, arts. 38 a 43; Administrativo (agentes públicos, controle, responsabilidade civil, bens públicos); ECA partes 04 a 10; Improbidade 04 a 06; Pessoa Idosa 04 e 05; Desarmamento 04 e 05 e lista de 31 a 60; Estatuto das Guardas 03 e 04.
+- Base: Código Penal compilado no Planalto (conferido em 28/11/2026) e textos oficiais das demais leis. Pena atual usada: estupro de vulnerável de 10 a 18 anos e multa.
+- Nas aulas do Vale divididas em partes, as questões foram distribuídas pela ordem dos assuntos na lei (o conteúdo exato de cada vídeo não foi visto).
+- Novidade id 15.
+
+Onde parou: faltam as aulas do Vale de Informática, Português, Raciocínio Lógico, Matemática, Direitos Humanos, Primeiros Socorros, Conhecimentos Gerais de São João del-Rei e Lei 5.038 parte 2.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 28/11/2026 (Chat, conta do Fred): lote 17, Código Penal (aulas do Vale sem questões)
 
 Notion: pendente
