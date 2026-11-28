@@ -11,6 +11,26 @@ Regras deste arquivo:
 
 ---
 
+## 28/11/2026 (Chat, conta do Fred): lotes 20 e 21, Informática, Português, Raciocínio Lógico e Matemática (aulas do Vale)
+
+Notion: pendente
+
+Total: 1023 questões (esp 179, leg 276, por 174, rl 132, inf 177, cg 85)
+
+Linha de registro: 28/11/2026 (Chat, conta do Fred): +42 questões para aulas do Vale (Informática, Português, RL e Matemática); total 1023
+
+O que foi feito:
+- questoes/20-vale-informatica.js (+22): Windows 10 (origem, Painel de Controle, Configurações, Menu Iniciar, janelas, acessórios, ferramentas, loja, Explorador), Word (Inserir e Design; Layout, Referências e Correspondências; Revisão), PowerPoint (Design; transições e animações; modos de exibição), Excel (data e hora, PROCV, formatação condicional), e-mail (IMAP), navegadores, phishing e firewall.
+- questoes/21-vale-portugues-rl-mat.js (+20): artigo, numeral, pronome, preposição, conjunção, verbos derivados no futuro do subjuntivo, interjeição, redação oficial (fechos e pronomes de tratamento), proposição simples, tabela-verdade, perímetro e área, expressões, frações, conjuntos, MMC e MDC, combinação e anagramas. Matemática entrou na matéria rl, porque o app não tem matéria própria de Matemática.
+- Todas as contas foram conferidas por cálculo.
+- Novidade id 16.
+
+Onde parou: faltam as aulas do Vale de Direitos Humanos (5), Primeiros Socorros (3), Conhecimentos Gerais de São João del-Rei (7) e Lei 5.038 parte 2.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 28/11/2026 (Chat, conta do Fred): lotes 18 e 19, Penal geral, CPP, CF, Administrativo e leis federais (aulas do Vale)
 
 Notion: pendente
