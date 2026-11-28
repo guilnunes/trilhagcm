@@ -157,7 +157,5 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 ["l5038"],["va_a4RK2M33en"]);
 
 // Questões dos lotes 17 a 22 foram elaboradas para o app (não são de prova). Ficam marcadas até serem revisadas; ao revisar, registre em REVISAO.md.
-QS.slice(VALE_ELAB_INI).forEach(x => {
-  x.revisar = true;
-  if (!x.src) x.src = "Questão elaborada para o app a partir de aula do Vale Concursos e do texto oficial da lei; aguardando revisão";
-});
+// A marca fica só nos dados (não aparece no app).
+QS.slice(VALE_ELAB_INI).forEach(x => { x.revisar = true; });

@@ -20,7 +20,7 @@ Total: 1043 questões (sem mudança)
 Linha de registro: 28/11/2026 (Chat, conta do Fred): 143 questões elaboradas para o app (lotes 17 a 22) marcadas para revisão; lista em REVISAO.md; total 1043
 
 O que foi feito:
-- As 143 questões dos lotes 17 a 22 (escritas a partir das aulas do Vale e da lei, não de provas) receberam a marca revisar e a fonte "Questão elaborada para o app a partir de aula do Vale Concursos e do texto oficial da lei; aguardando revisão", que aparece no app embaixo da questão.
+- As 143 questões dos lotes 17 a 22 (escritas a partir das aulas do Vale e da lei, não de provas) receberam a marca revisar, só nos dados. Num primeiro momento a marca também aparecia no app como fonte "aguardando revisão"; a pedido do Guilherme, esse aviso foi retirado do app no mesmo dia.
 - Novo arquivo REVISAO.md: lista de conferência com as 143 questões, por lote, com gabarito, tópico e aula do Vale, e caixas para marcar.
 - README: regra de que toda questão elaborada para o app entra com a mesma marca.
 
