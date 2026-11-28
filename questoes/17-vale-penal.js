@@ -1,5 +1,7 @@
 // ===== LOTE 17: questões elaboradas para o app a partir das aulas do Vale Concursos sem questões no banco: Código Penal, crimes em espécie =====
 // Base: texto compilado do Código Penal no Planalto, conferido em 28/11/2026. Cada questão aponta para a aula do Vale do mesmo tema.
+// Marca de revisão: tudo o que entra a partir daqui até o fim do lote 22 recebe "revisar" (ver o fim de 22-vale-dh-ps-cg-municipal.js e REVISAO.md).
+const VALE_ELAB_INI = QS.length;
 
 /* Aula do Vale: Homicídio, art. 121 */
 q("leg",3,"Código Penal: crimes contra a vida",

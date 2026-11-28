@@ -155,3 +155,9 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 193. O prazo corre da data em que o fato se tornou conhecido. Se a infração também for crime, aplicam-se os prazos da lei penal. A abertura de sindicância ou processo disciplinar interrompe a prescrição.",
 "5 anos, 2 anos, 180 dias.",
 ["l5038"],["va_a4RK2M33en"]);
+
+// Questões dos lotes 17 a 22 foram elaboradas para o app (não são de prova). Ficam marcadas até serem revisadas; ao revisar, registre em REVISAO.md.
+QS.slice(VALE_ELAB_INI).forEach(x => {
+  x.revisar = true;
+  if (!x.src) x.src = "Questão elaborada para o app a partir de aula do Vale Concursos e do texto oficial da lei; aguardando revisão";
+});
