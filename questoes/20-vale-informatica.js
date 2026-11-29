@@ -175,3 +175,5 @@ q("inf",3,"Segurança da informação",
 "O firewall filtra o que entra e sai pela rede (o Windows já traz o Firewall do Windows Defender). O antivírus detecta e remove malware em arquivos. Um não substitui o outro.",
 "Firewall vigia a porta (rede); antivírus examina o que já entrou (arquivos).",
 [],["va_M7qY63DW7x"]);
+
+ELAB("20", "20-vale-informatica.js", "28/11/2026 15:41", "comportamento atual do Windows 10/11 e do Microsoft 365 em português");

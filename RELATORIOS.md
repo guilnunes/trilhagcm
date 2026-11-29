@@ -11,6 +11,27 @@ Regras deste arquivo:
 
 ---
 
+## 29/11/2026 (Chat, conta do Fred): perfil admin e área "Questões a revisar"
+
+Notion: pendente
+
+Total: 1081 questões (sem mudança)
+
+Linha de registro: 29/11/2026 (Chat, conta do Fred): novo perfil admin com a área "Questões a revisar" (143 pendentes) e banco de revisões revisoes.json no ramo dados; total 1081
+
+O que foi feito:
+- Novo usuário admin. Só ele vê a área "Questões a revisar": contagem de pendentes, aprovadas, editadas e recusadas; lista com origem, aula do Vale, base e data de criação de cada questão; botões aprovar, ajustar e recusar; arquivo morto para as recusadas (com opção de devolver para pendentes); botão de revisão em qualquer questão do app.
+- Cada revisão grava data, perfil e o que foi feito (aprovada, editada com os campos alterados, ou recusada com motivo), com histórico.
+- Banco de revisões: arquivo revisoes.json no ramo novo "dados". Todos os aparelhos leem e aplicam; só grava quem tem token do GitHub configurado na aba Configurar do admin.
+- Lotes 17 a 22 terminam com ELAB(lote, arquivo, data, base), que guarda a data de criação e a base de cada questão.
+- validate.js passou a conferir chave única de cada questão e a presença do ELAB; test.py testa o admin (aprovar, ajustar, recusar, gravar no banco simulado e outro aparelho aplicando).
+
+Onde parou: falta o Guilherme criar o token do GitHub e salvar na aba Configurar do admin; sem isso as revisões ficam só no aparelho em que foram feitas.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 28/11/2026 (Chat, conta do Fred): lote 23, questões de provas anteriores da IBGP
 
 Notion: pendente

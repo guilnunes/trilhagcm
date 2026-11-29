@@ -156,6 +156,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "5 anos, 2 anos, 180 dias.",
 ["l5038"],["va_a4RK2M33en"]);
 
-// Questões dos lotes 17 a 22 foram elaboradas para o app (não são de prova). Ficam marcadas até serem revisadas; ao revisar, registre em REVISAO.md.
-// A marca fica só nos dados (não aparece no app).
-QS.slice(VALE_ELAB_INI).forEach(x => { x.revisar = true; });
+// Questões dos lotes 17 a 22 foram elaboradas para o app (não são de prova). Ficam marcadas até serem revisadas pelo perfil admin no app (área "Questões a revisar").
+// A marca não aparece para o estudante; o perfil admin revisa essas questões na área "Questões a revisar".
+
+ELAB("22", "22-vale-dh-ps-cg-municipal.js", "28/11/2026 15:45", "tratados oficiais, jurisprudência do STF, diretrizes de primeiros socorros, IBGE, Defesa Civil municipal e texto da Lei 5.038/2014 publicado pela Câmara");

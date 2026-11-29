@@ -156,3 +156,5 @@ q("rl",2,"Análise combinatória",
 "São 6 letras com a letra A repetida 2 vezes: permutação com repetição = 6!/2! = 720/2 = 360.",
 "Letras repetidas dividem pelo fatorial das repetições.",
 [],["va_r48lmKwJ4R"]);
+
+ELAB("21", "21-vale-portugues-rl-mat.js", "28/11/2026 15:41", "norma-padrão, Manual de Redação da Presidência da República (3ª edição) e cálculos conferidos");
