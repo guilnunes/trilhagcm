@@ -1,5 +1,5 @@
 // ---------- Config ----------
-const USERS = { guarda: "sjdr2026", admin: "revisa@gcm26" };   // login simples (não é segurança real; gravar no banco exige token do GitHub, ver admin.js)
+// Usuários (USERS) ficam em revisoes.js, compartilhado com o painel /admin
 const EXAM = new Date("2026-12-20T14:45:00-03:00");
 const SUBJ = {
   esp:{n:"Conhecimentos Específicos",w:4},
@@ -20,7 +20,7 @@ const PHASES = [
 // ---------- Data prep ----------
 const cnt = {};
 QS.forEach(x=>{cnt[x.s]=(cnt[x.s]||0)+1; x.id=x.s+"-"+cnt[x.s];});
-revInit();   // aplica o banco de revisões (admin.js): edições valem, recusadas saem de QS e vão para o arquivo morto
+revInit();   // aplica o banco de revisões (revisoes.js): edições valem, recusadas saem de QS e vão para o arquivo morto
 const byId = Object.fromEntries(QS_ALL.map(x=>[x.id,x]));
 // ---------- State ----------
 let user = null, P = null, view = "home", cur = null;
@@ -44,7 +44,7 @@ function setNav(){ $("nav").classList.toggle("hide",!user); document.querySelect
 function render(){
   setNav();
   if(!user) return vLogin();
-  ({home:vHome,trail:vTrail,sim:vSim,review:vReview,plan:vPlan,acct:vAcct,adm:vAdm,admq:vAdmQ})[view]();
+  ({home:vHome,trail:vTrail,sim:vSim,review:vReview,plan:vPlan,acct:vAcct})[view]();
 }
 function vLogin(){
   $("app").innerHTML = `<div class="card"><div class="big">GCM São João del-Rei</div>
@@ -73,7 +73,6 @@ function vHome(){
     <p class="muted" style="margin-bottom:0">Corte: 50 pontos. Meta sugerida: 70+ para ter folga, já que só cerca de 80 candidatos seguem para o TAF.</p></div>
   <div class="card"><span class="tag">Agora</span><h3 style="margin:8px 0 4px">${ph.t}</h3><p class="muted">${ph.d}</p>
     <button class="btn acc" onclick="startPhase(${ph.f})">${ph.f===5?'Fazer simulado do dia':'Continuar fase '+ph.f}</button></div>
-  ${admHomeCard()}
   <div class="card"><b>Desempenho por matéria</b>${bars}
     ${lastSim?`<p class="muted">Último simulado: <b>${lastSim.score}/100</b> em ${new Date(lastSim.date).toLocaleDateString('pt-BR')}</p>`:''}</div>
   <div class="card"><button class="btn sec" onclick="go('acct')">Progresso (salvar / carregar JSON) e sair</button></div>`;
@@ -240,6 +239,7 @@ function importText(t){ try{ const d=JSON.parse(t); if(!d.answers) throw 0; P=d;
 // ---------- Boot ----------
 try{ const u=localStorage.getItem("gcm_user"); if(u&&USERS[u]){user=u;load();} }catch(e){}
 render();
+onRevChange = () => { if(user && !cur && ["home","trail","review"].includes(view)) render(); };
 revPull();   // lê o banco de revisões em segundo plano (todos os usuários)
 if("serviceWorker" in navigator){ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 // ---------- Novidades ----------

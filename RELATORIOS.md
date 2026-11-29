@@ -11,6 +11,27 @@ Regras deste arquivo:
 
 ---
 
+## 29/11/2026 (Chat, conta do Fred): painel administrativo em /admin
+
+Notion: pendente
+
+Total: 1081 questões (sem mudança)
+
+Linha de registro: 29/11/2026 (Chat, conta do Fred): painel administrativo (CMS) em /admin, separado do app do estudante; total 1081
+
+O que foi feito:
+- Painel em https://guilnunes.github.io/trilhagcm/admin/, sem link no app e fora dos buscadores. Só o usuário admin entra.
+- Telas: Painel, Fila de revisão (atalhos de teclado), Banco de questões (busca e filtros por matéria, origem, situação, fase e lote, edição de qualquer questão, CSV), Arquivo morto, Histórico (CSV), Lotes e Sincronização e ajustes (token, envio, cópia e importação).
+- Editor com prévia de como o estudante vê, diferenças em relação ao texto original e as mesmas regras do validador.
+- A área de revisão saiu do app do estudante; o admin estuda normalmente e, na correção, tem um atalho para abrir a questão no painel.
+- admin.js virou revisoes.js (usuários e banco de revisões, compartilhado pelo app e pelo painel). build.py também monta o admin/index.html. test.py testa o painel inteiro.
+
+Onde parou: falta o token do GitHub ser salvo no painel (Sincronização e ajustes) para as revisões gravarem no banco.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 29/11/2026 (Chat, conta do Fred): perfil admin e área "Questões a revisar"
 
 Notion: pendente
