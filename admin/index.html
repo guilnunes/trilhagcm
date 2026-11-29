@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Trilha GCM SJDR</title>
+<link rel="icon" href="../icons/icon-192.png">
+<style>
+:root{--bg:#f3f4f7;--side:#14213d;--side2:#1d2d50;--pri:#1d3557;--acc:#e0a526;--ink:#1b1f2a;--mut:#667085;--line:#e3e6ec;--card:#fff;--ok:#1f8f4e;--okbg:#e8f6ee;--bad:#c0392b;--badbg:#fdecea;--warn:#8a5a00;--warnbg:#fff3d6;--info:#2456a6;--infobg:#e8effb}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+a{color:var(--info)}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.hide{display:none!important}
+/* login */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#14213d,#1d3557)}
+.lbox{background:#fff;border-radius:16px;padding:32px;width:min(380px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.lbox h1{margin:0 0 4px;font-size:22px}
+.lbox p{margin:0 0 18px;color:var(--mut)}
+/* layout */
+#shell{display:grid;grid-template-columns:240px 1fr;min-height:100%}
+#shell>*{min-width:0}
+td.id{white-space:nowrap}
+aside{background:var(--side);color:#cfd6e4;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{padding:20px 18px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand b{display:block;color:#fff;font-size:16px}
+.brand span{font-size:12px;color:#8e9ab5}
+.menu{padding:10px 8px;flex:1;overflow:auto}
+.menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#cfd6e4;text-decoration:none;margin-bottom:2px}
+.menu a:hover{background:var(--side2)}
+.menu a.on{background:#fff;color:var(--side);font-weight:700}
+.menu a .ic{width:20px;text-align:center}
+.menu a .bd{margin-left:auto;background:var(--acc);color:#14213d;border-radius:20px;padding:1px 8px;font-size:12px;font-weight:700}
+.menu .sep{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#6f7c99;padding:14px 12px 6px}
+.side-foot{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}
+.side-foot a{color:#cfd6e4}
+main{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h2{margin:0;font-size:18px;flex:1}
+.sync{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);max-width:50%}
+.dot{width:9px;height:9px;border-radius:50%;background:#aab;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--acc)}.dot.bad{background:var(--bad)}
+.content{padding:22px 24px 60px}
+/* comuns */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:2fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 12px;font-size:15px}
+.kpi .n{font-size:28px;font-weight:800}
+.kpi .l{color:var(--mut);font-size:13px}
+.kpi .s{font-size:12px;color:var(--mut);margin-top:6px}
+.bar{height:8px;background:#edf0f5;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.sbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#edf0f5}
+.sbar i{display:block;height:100%}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);background:#fafbfc;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:#f7f9fc}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:#eef1f6;color:var(--pri);white-space:nowrap}
+.tag.pend{background:var(--warnbg);color:var(--warn)}.tag.apr{background:var(--okbg);color:var(--ok)}.tag.edi{background:var(--infobg);color:var(--info)}.tag.rec{background:var(--badbg);color:var(--bad)}
+.mut{color:var(--mut)}.small{font-size:12px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600;color:var(--ink)}
+.btn:hover{border-color:#c5cbd6}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{color:var(--bad)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#14213d}
+.btn:disabled{opacity:.5;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tools input,.tools select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.tools input[type=search]{flex:1;min-width:220px}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:12px 0 4px}
+.fi{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff}
+textarea.fi{min-height:70px;resize:vertical;line-height:1.45}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:11px;font-family:ui-monospace,monospace;background:#fff}
+.list{max-height:calc(100vh - 210px);overflow:auto}
+.li{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.li:hover{background:#f7f9fc}.li.on{background:var(--infobg)}
+.li .t{font-weight:600;font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.split{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.preview{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fcfdff}
+.preview .q{font-weight:600;font-size:15px;margin-bottom:8px;white-space:pre-wrap}
+.opt{display:flex;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px;background:#fff}
+.opt.r{border-color:var(--ok);background:var(--okbg)}
+.opt b{min-width:18px}
+.box{border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre-wrap}
+.box.e{background:#eef3fb}.box.t{background:var(--warnbg);border-left:4px solid var(--acc)}
+.meta{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:13px}
+.meta div:nth-child(odd){color:var(--mut)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.diff{font-size:12px;background:#fafbfc;border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;white-space:pre-wrap}
+.diff del{color:var(--bad)}.diff ins{color:var(--ok);text-decoration:none}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.toast{position:fixed;bottom:20px;right:20px;background:#14213d;color:#fff;padding:12px 16px;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:50;max-width:420px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px}
+.drawer-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(980px,100vw);background:var(--bg);z-index:21;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer .dh{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;align-items:center;z-index:2}
+.drawer .dh b{flex:1}
+.drawer .db{padding:18px}
+.ed{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.rowf{display:flex;gap:8px;align-items:center}
+@media (max-width:1000px){.g4{grid-template-columns:1fr 1fr}.g2,.g3,.split,.ed{grid-template-columns:1fr}.list{max-height:320px}}
+@media (max-width:720px){#shell{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.kpi .n{font-size:22px}aside{position:static;height:auto}.menu{display:flex;overflow-x:auto;padding:6px}.menu a{white-space:nowrap}.menu .sep,.side-foot{display:none}.content{padding:14px}.top{padding:10px 14px}.sync{max-width:55%}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="lbox">
+    <h1>Painel administrativo</h1>
+    <p>Trilha GCM São João del-Rei</p>
+    <label class="f">Usuário</label><input id="lu" class="fi" autocapitalize="off" autocomplete="username">
+    <label class="f">Senha</label><input id="lp" class="fi" type="password" autocomplete="current-password">
+    <button class="btn pri" style="width:100%;margin-top:16px;padding:11px" onclick="admLogin()">Entrar</button>
+    <div id="lerr" class="small" style="color:var(--bad);margin-top:10px"></div>
+    <p class="small" style="margin:18px 0 0"><a href="../">Ir para o app do estudante</a></p>
+  </div>
+</div>
+<div id="shell" class="hide">
+  <aside>
+    <div class="brand"><b>Trilha GCM · Admin</b><span>CMS do banco de questões</span></div>
+    <nav class="menu" id="menu"></nav>
+    <div class="side-foot"><a href="../" target="_blank" rel="noopener">Abrir visão do estudante ↗</a><br><br><a href="#" onclick="admLogout();return false">Sair do painel</a></div>
+  </aside>
+  <main>
+    <div class="top"><h2 id="ttl">Painel</h2><div class="sync" id="sync"></div></div>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+<div id="drawer"></div>
+<script>var __arqN = 0; function ARQ(f) { QS.slice(__arqN).forEach(x => { x.arquivo = f; }); __arqN = QS.length; }</script>
+<!-- LOTES -->
+<script src="../questoes/01-base.js"></script><script>ARQ("01-base.js")</script>
+<script src="../questoes/02-leis-municipais-e-federais.js"></script><script>ARQ("02-leis-municipais-e-federais.js")</script>
+<script src="../questoes/02a-vale-aulas.js"></script><script>ARQ("02a-vale-aulas.js")</script>
+<script src="../questoes/03-simulados-vale.js"></script><script>ARQ("03-simulados-vale.js")</script>
+<script src="../questoes/04-estrategia-penal.js"></script><script>ARQ("04-estrategia-penal.js")</script>
+<script src="../questoes/05-estrategia-penal-2.js"></script><script>ARQ("05-estrategia-penal-2.js")</script>
+<script src="../questoes/06-estrategia-constitucional-1.js"></script><script>ARQ("06-estrategia-constitucional-1.js")</script>
+<script src="../questoes/07-estrategia-constitucional-2.js"></script><script>ARQ("07-estrategia-constitucional-2.js")</script>
+<script src="../questoes/08-estrategia-constitucional-3.js"></script><script>ARQ("08-estrategia-constitucional-3.js")</script>
+<script src="../questoes/09-estrategia-seguranca-publica.js"></script><script>ARQ("09-estrategia-seguranca-publica.js")</script>
+<script src="../questoes/10-estrategia-administrativo.js"></script><script>ARQ("10-estrategia-administrativo.js")</script>
+<script src="../questoes/11-estrategia-portugues.js"></script><script>ARQ("11-estrategia-portugues.js")</script>
+<script src="../questoes/12-estrategia-direitos-humanos.js"></script><script>ARQ("12-estrategia-direitos-humanos.js")</script>
+<script src="../questoes/13-estrategia-administrativo-2.js"></script><script>ARQ("13-estrategia-administrativo-2.js")</script>
+<script src="../questoes/14-estrategia-raciocinio-logico.js"></script><script>ARQ("14-estrategia-raciocinio-logico.js")</script>
+<script src="../questoes/15-estrategia-informatica.js"></script><script>ARQ("15-estrategia-informatica.js")</script>
+<script src="../questoes/16-estrategia-conhecimentos-gerais.js"></script><script>ARQ("16-estrategia-conhecimentos-gerais.js")</script>
+<script src="../questoes/17-vale-penal.js"></script><script>ARQ("17-vale-penal.js")</script>
+<script src="../questoes/18-vale-penal-geral.js"></script><script>ARQ("18-vale-penal-geral.js")</script>
+<script src="../questoes/19-vale-cf-adm-leis.js"></script><script>ARQ("19-vale-cf-adm-leis.js")</script>
+<script src="../questoes/20-vale-informatica.js"></script><script>ARQ("20-vale-informatica.js")</script>
+<script src="../questoes/21-vale-portugues-rl-mat.js"></script><script>ARQ("21-vale-portugues-rl-mat.js")</script>
+<script src="../questoes/22-vale-dh-ps-cg-municipal.js"></script><script>ARQ("22-vale-dh-ps-cg-municipal.js")</script>
+<script src="../questoes/23-ibgp-provas-anteriores.js"></script><script>ARQ("23-ibgp-provas-anteriores.js")</script>
+<script src="../questoes/99-links-vale.js"></script><script>ARQ("99-links-vale.js")</script>
+<!-- /LOTES -->
+<script src="../revisoes.js"></script>
+<script src="cms.js"></script>
+</body>
+</html>
