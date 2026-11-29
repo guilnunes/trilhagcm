@@ -2,6 +2,9 @@
 // Base: texto compilado do Código Penal no Planalto, conferido em 28/11/2026. Cada questão aponta para a aula do Vale do mesmo tema.
 // Marca de revisão: tudo o que entra a partir daqui até o fim do lote 22 recebe "revisar" (ver o fim de 22-vale-dh-ps-cg-municipal.js e REVISAO.md).
 const VALE_ELAB_INI = QS.length;
+// ELAB marca as questões elaboradas desde a última chamada: revisar, lote, arquivo, data de criação e base usada (aparecem na área do admin).
+var ELAB_INI = QS.length;
+function ELAB(lote, arq, data, base) { QS.slice(ELAB_INI).forEach(x => { x.revisar = true; x.lote = lote; x.arq = arq; x.criada = data; x.base = base; }); ELAB_INI = QS.length; }
 
 /* Aula do Vale: Homicídio, art. 121 */
 q("leg",3,"Código Penal: crimes contra a vida",
@@ -211,3 +214,5 @@ q("leg",3,"Código Penal: crimes contra o patrimônio",
 "É isento de pena quem comete crime patrimonial sem violência contra cônjuge, durante o casamento, ou contra ascendente ou descendente (art. 181). A isenção não vale para roubo, extorsão ou crime com violência ou grave ameaça, para o estranho que participa, nem quando a vítima tem 60 anos ou mais (art. 183).",
 "Se o pai tivesse 60 anos ou mais, o filho responderia.",
 ["cp"],["va_a4RKJRLzen"]);
+
+ELAB("17", "17-vale-penal.js", "28/11/2026 11:02", "texto compilado do Código Penal no Planalto, conferido em 28/11/2026");

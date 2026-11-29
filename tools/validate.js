@@ -90,6 +90,14 @@ for (const f of files) {
   if (!sw.includes(`questoes/${f}`)) err(`sw.js não inclui questoes/${f}: rode python3 tools/build.py`);
 }
 
+// 6. Banco de revisões: cada questão precisa de id estável único (mesma conta de admin.js) e as elaboradas precisam de ELAB(...)
+{
+  const hashTxt = (t) => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+  const seen = {};
+  QS.forEach((q, i) => { const u = hashTxt(q.s + '|' + q.text + '|' + (q.opts || []).join('|')); if (seen[u] !== undefined) err(`${where(i)}: questão idêntica a ${where(seen[u])}`); else seen[u] = i; });
+  QS.forEach((q, i) => { if (q.revisar && !(q.criada && q.lote)) err(`${where(i)}: questão elaborada sem ELAB(lote, arquivo, data, base) no fim do lote`); });
+}
+
 // Relatório
 const cnt = {}; QS.forEach(q => cnt[q.s] = (cnt[q.s] || 0) + 1);
 console.log(`Questões: ${QS.length} | ` + SUBJ.map(s => `${s} ${cnt[s] || 0}`).join(', ') + ` | lotes: ${files.length}`);

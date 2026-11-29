@@ -232,3 +232,5 @@ q("esp",1,"Estatuto Geral das Guardas (Lei 13.022/2014)",
 "O art. 19 proíbe denominação idêntica à das forças militares em postos e graduações, títulos, uniformes, distintivos e condecorações. A guarda é instituição civil, uniformizada e armada conforme a lei.",
 "Guarda tem hierarquia, mas não copia a nomenclatura militar.",
 ["egm"],["va_ROxdpjg0OD"]);
+
+ELAB("19", "19-vale-cf-adm-leis.js", "28/11/2026 15:38", "textos compilados no Planalto (CF, Leis 8.069, 8.429 com a Lei 14.230/2021, 10.741, 10.826 e 13.022)");

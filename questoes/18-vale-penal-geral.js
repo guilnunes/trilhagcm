@@ -173,3 +173,5 @@ q("leg",3,"CPP: prisão domiciliar",
 "É uma forma de cumprir a PRISÃO PREVENTIVA em casa (cautelar), e não pena. A pessoa só sai com autorização judicial. É decretada pelo juiz, que exige prova idônea dos requisitos.",
 "Domiciliar do CPP substitui a preventiva; não é pena.",
 ["cpp"],["va_k7QyWvpP7y"]);
+
+ELAB("18", "18-vale-penal-geral.js", "28/11/2026 15:38", "Código Penal e CPP compilados no Planalto, conferidos em 28/11/2026");
