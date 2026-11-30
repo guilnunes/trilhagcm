@@ -14,6 +14,13 @@ App: https://guilnunes.github.io/trilhagcm/
 
 O login é só para separar o progresso de cada pessoa no aparelho. Não é segurança: o repositório é público.
 
+## Bancas
+
+- `questoes/99b-bancas.js` roda depois de todos os lotes e preenche `banca`, `bancas` e `bancaTipo` de cada questão a partir do campo `src` ("Baseada em questão BANCA, órgão, ano; BANCA2, ..."). Tipos: `prova` (banca conhecida), `sem-banca` (a fonte só cita o órgão), `simulado` (Vale) e `inedita` (sem `src`).
+- Lote novo de prova real precisa ter a banca no começo do `src`, senão cai em "Banca não identificada". Grafias diferentes da mesma banca se resolvem em `BANCA_NOME`.
+- O mesmo arquivo guarda `IBGP_PERFIL`, o perfil da banca mostrado no app (tela Perfil da banca).
+- No app: etiqueta da banca na questão, cartão "Treinar só IBGP" no início e tela com perfil da IBGP e treino por outras bancas. No painel /admin: filtro e coluna de banca e quadro "Por banca".
+
 ## Painel administrativo (/admin) e banco de revisões
 
 - Endereço: https://guilnunes.github.io/trilhagcm/admin/ (sem link no app; não é indexado). Entra só o usuário `admin`. Usuários e senhas ficam em `revisoes.js`.

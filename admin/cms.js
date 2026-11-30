@@ -97,9 +97,14 @@ function vPainel() {
       <table><tr><th>Matéria</th><th>Ativas</th><th>Prova real</th><th>Elaboradas</th><th>Pendentes</th></tr>
       ${byS.map(r => `<tr class="click" onclick="bancoFiltro({s:'${r.s}'})"><td>${SUBJ[r.s]}</td><td>${r.at}</td><td>${r.pr}</td><td>${r.el}</td><td>${r.pe ? `<b>${r.pe}</b>` : "0"}</td></tr>`).join("")}</table>
     </div>
-    <div class="card"><h3>Atividade recente</h3>
+    <div>
+    <div class="card"><h3>Por banca</h3>
+      <table>${bancasOrd().slice(0, 10).map(([bn, n]) => `<tr class="click" onclick="bancoFiltro({banca:'${esc(bn).replace(/'/g, "\\'")}'})"><td>${bn === "IBGP" ? `<span class="tag pend">IBGP</span> banca do concurso` : esc(bn)}</td><td style="text-align:right"><b>${n}</b></td></tr>`).join("")}</table>
+      <p class="small mut">${bancasOrd().length} classificações no total. Inéditas e simulados do Vale não têm banca de origem.</p></div>
+    <div class="card" style="margin-top:16px"><h3>Atividade recente</h3>
       ${recs.length ? recs.map(r => `<div class="li" onclick="openQ('${r.uid}')"><div class="small mut">${dtBR(r.data)} · ${esc(r.perfil)} ${tag(r.st)}</div><div class="t">${esc(r.inicio)}</div><div class="small mut">${esc(r.edicao)}</div></div>`).join("") : `<div class="empty">Nenhuma revisão registrada ainda.</div>`}
       ${recs.length ? `<button class="btn" style="margin-top:10px" onclick="nav('hist')">Ver histórico completo</button>` : ""}
+    </div>
     </div>
   </div>`;
 }
@@ -148,6 +153,7 @@ function metaCard(x) {
     <div>ID no app</div><div>${x.id} <span class="mut small">(chave ${x.uid})</span></div>
     <div>Matéria</div><div>${SUBJ[x.s]} · fase ${x.f}</div>
     <div>Tópico</div><div>${esc(x.t)}</div>
+    <div>Banca</div><div>${esc(x.banca)}${x.bancas && x.bancas.length > 1 ? ` <span class="small mut">(fonte cita também ${esc(x.bancas.filter(b => b !== x.banca).join(", "))})</span>` : ""}</div>
     <div>Origem</div><div>${esc(origemOf(x))}</div>
     <div>Lote</div><div>${esc(x.arquivo || "?")}</div>
     ${x.criada ? `<div>Criada em</div><div>${esc(x.criada)}</div>` : ""}
@@ -257,11 +263,12 @@ function salvarEdicao() {
 }
 
 // ---------- Banco de questões ----------
-let BF = { q: "", s: "", tipo: "", st: "", arq: "", f: "", pg: 0 };
-function bancoFiltro(o) { BF = Object.assign({ q: "", s: "", tipo: "", st: "", arq: "", f: "", pg: 0 }, o); nav("banco"); }
+function bancasOrd() { const c = {}; QS_ALL.forEach(x => { c[x.banca] = (c[x.banca] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); }
+let BF = { q: "", s: "", tipo: "", st: "", arq: "", f: "", banca: "", pg: 0 };
+function bancoFiltro(o) { BF = Object.assign({ q: "", s: "", tipo: "", st: "", arq: "", f: "", banca: "", pg: 0 }, o); nav("banco"); }
 function bancoLista() {
   const q = BF.q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  return QS_ALL.filter(x => (!BF.s || x.s === BF.s) && (!BF.tipo || tipoOf(x) === BF.tipo) && (!BF.st || stOf(x) === BF.st) && (!BF.arq || x.arquivo === BF.arq) && (!BF.f || x.f === +BF.f) &&
+  return QS_ALL.filter(x => (!BF.s || x.s === BF.s) && (!BF.tipo || tipoOf(x) === BF.tipo) && (!BF.st || stOf(x) === BF.st) && (!BF.arq || x.arquivo === BF.arq) && (!BF.f || x.f === +BF.f) && (!BF.banca || x.banca === BF.banca) &&
     (!q || x.id === q || x.uid === q || [x.text, x.t, x.exp, x.trap, ...x.opts].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
 }
 function vBanco() {
@@ -276,13 +283,14 @@ function vBanco() {
     ${sel("tipo", Object.entries(TIPO), "Origem")}
     ${sel("st", Object.entries(ST).map(([k, v]) => [k, v[0]]), "Situação")}
     ${sel("f", [[1, "Fase 1"], [2, "Fase 2"], [3, "Fase 3"], [4, "Fase 4"]], "Fase")}
+    ${sel("banca", bancasOrd().map(([b, n]) => [b, b + " (" + n + ")"]), "Banca")}
     ${sel("arq", arqs.map(a => [a, a]), "Lote")}
-    <button class="btn" onclick="BF={q:'',s:'',tipo:'',st:'',arq:'',f:'',pg:0};vBanco()">Limpar</button>
+    <button class="btn" onclick="BF={q:'',s:'',tipo:'',st:'',arq:'',f:'',banca:'',pg:0};vBanco()">Limpar</button>
     <button class="btn" onclick="csvBanco()">Exportar CSV</button>
   </div>
   <div class="card" style="padding:0;overflow:auto">
-  <table><tr><th>ID</th><th>Matéria / tópico</th><th>Enunciado</th><th>Gab.</th><th>Origem</th><th>Situação</th></tr>
-  ${lst.slice(BF.pg * PS, BF.pg * PS + PS).map(x => `<tr class="click" onclick="openQ('${x.uid}')"><td class="small id">${x.id}</td><td class="small"><b>${SUBJ[x.s]}</b><br><span class="mut">${esc(x.t)}</span></td><td>${esc(short(x.text, 160))}</td><td><b>${L4[x.a]}</b></td><td class="small mut">${TIPO[tipoOf(x)]}</td><td>${tag(stOf(x))}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">Nenhuma questão encontrada.</td></tr>`}
+  <table><tr><th>ID</th><th>Matéria / tópico</th><th>Enunciado</th><th>Gab.</th><th>Banca / origem</th><th>Situação</th></tr>
+  ${lst.slice(BF.pg * PS, BF.pg * PS + PS).map(x => `<tr class="click" onclick="openQ('${x.uid}')"><td class="small id">${x.id}</td><td class="small"><b>${SUBJ[x.s]}</b><br><span class="mut">${esc(x.t)}</span></td><td>${esc(short(x.text, 160))}</td><td><b>${L4[x.a]}</b></td><td class="small"><b>${esc(x.banca)}</b><br><span class="mut">${TIPO[tipoOf(x)]}</span></td><td>${tag(stOf(x))}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">Nenhuma questão encontrada.</td></tr>`}
   </table></div>
   <div class="pager"><span class="mut small">${lst.length} questão(ões) · página ${BF.pg + 1} de ${pgs}</span>
     <button class="btn" ${BF.pg ? "" : "disabled"} onclick="BF.pg--;vBanco();scrollTo(0,0)">‹ Anterior</button>
@@ -294,8 +302,8 @@ function baixar(nome, txt, tipo) {
 }
 const csvCell = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
 function csvBanco() {
-  const rows = [["id", "chave", "materia", "topico", "fase", "enunciado", "A", "B", "C", "D", "gabarito", "origem", "lote", "situacao", "registro"]].concat(
-    bancoLista().map(x => [x.id, x.uid, SUBJ[x.s], x.t, x.f, x.text, ...x.opts, L4[x.a], origemOf(x), x.arquivo, ST[stOf(x)][0], x.rev ? revLine(x.rev) : ""]));
+  const rows = [["id", "chave", "materia", "topico", "fase", "enunciado", "A", "B", "C", "D", "gabarito", "banca", "origem", "lote", "situacao", "registro"]].concat(
+    bancoLista().map(x => [x.id, x.uid, SUBJ[x.s], x.t, x.f, x.text, ...x.opts, L4[x.a], x.banca, origemOf(x), x.arquivo, ST[stOf(x)][0], x.rev ? revLine(x.rev) : ""]));
   baixar("banco-questoes.csv", "﻿" + rows.map(r => r.map(csvCell).join(";")).join("\n"), "text/csv");
 }
 

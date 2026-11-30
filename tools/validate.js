@@ -98,6 +98,9 @@ for (const f of files) {
   QS.forEach((q, i) => { if (q.revisar && !(q.criada && q.lote)) err(`${where(i)}: questão elaborada sem ELAB(lote, arquivo, data, base) no fim do lote`); });
 }
 
+// 7. Toda questão precisa sair classificada por banca (questoes/99b-bancas.js)
+QS.forEach((q, i) => { if (!q.banca || !q.bancaTipo) err(`${where(i)}: questão sem banca classificada`); });
+
 // Relatório
 const cnt = {}; QS.forEach(q => cnt[q.s] = (cnt[q.s] || 0) + 1);
 console.log(`Questões: ${QS.length} | ` + SUBJ.map(s => `${s} ${cnt[s] || 0}`).join(', ') + ` | lotes: ${files.length}`);

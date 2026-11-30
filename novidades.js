@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 19, data: "30/11/2026", titulo: "Questões classificadas por banca",
+    itens: [
+      "Cada questão de prova real mostra a banca; as da IBGP, banca do seu concurso, ganham etiqueta amarela",
+      "Novo treino \"Só IBGP\" no início, com 94 questões de provas reais da banca",
+      "Perfil da IBGP: as pegadinhas e os formatos que a banca mais usa",
+      "Treino por outras bancas (FGV, CEBRASPE, FCC, VUNESP e outras) para variar"
+    ],
+    total: 1081 },
   { id: 18, data: "28/11/2026", titulo: "+38 questões de provas anteriores da IBGP",
     itens: [
       "Provas da própria banca: Guarda Municipal de Betim (2022) e de Jacutinga (2019)",

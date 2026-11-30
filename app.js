@@ -44,7 +44,7 @@ function setNav(){ $("nav").classList.toggle("hide",!user); document.querySelect
 function render(){
   setNav();
   if(!user) return vLogin();
-  ({home:vHome,trail:vTrail,sim:vSim,review:vReview,plan:vPlan,acct:vAcct})[view]();
+  ({home:vHome,trail:vTrail,sim:vSim,review:vReview,plan:vPlan,acct:vAcct,banca:vBanca})[view]();
 }
 function vLogin(){
   $("app").innerHTML = `<div class="card"><div class="big">GCM São João del-Rei</div>
@@ -73,6 +73,7 @@ function vHome(){
     <p class="muted" style="margin-bottom:0">Corte: 50 pontos. Meta sugerida: 70+ para ter folga, já que só cerca de 80 candidatos seguem para o TAF.</p></div>
   <div class="card"><span class="tag">Agora</span><h3 style="margin:8px 0 4px">${ph.t}</h3><p class="muted">${ph.d}</p>
     <button class="btn acc" onclick="startPhase(${ph.f})">${ph.f===5?'Fazer simulado do dia':'Continuar fase '+ph.f}</button></div>
+  ${bancaCard()}
   <div class="card"><b>Desempenho por matéria</b>${bars}
     ${lastSim?`<p class="muted">Último simulado: <b>${lastSim.score}/100</b> em ${new Date(lastSim.date).toLocaleDateString('pt-BR')}</p>`:''}</div>
   <div class="card"><button class="btn sec" onclick="go('acct')">Progresso (salvar / carregar JSON) e sair</button></div>`;
@@ -94,6 +95,37 @@ function vTrail(){
   h+=`<div class="card"><h3 style="margin:0">Fase 5 · Simulados</h3><p class="muted">${fmt(PHASES[4].ini)} a ${fmt(PHASES[4].fim)}</p><button class="btn acc" onclick="go('sim')">Ir para simulados</button></div>`;
   $("app").innerHTML=h;
 }
+// ---------- Bancas ----------
+function bancaTag(x){ return x.banca==="IBGP" ? `<span class="tag w4">IBGP</span>` : x.bancaTipo==="prova" ? `<span class="tag">${esc(x.banca)}</span>` : ""; }
+function bancaStats(f){ const l=QS.filter(f); const d=l.filter(x=>P.answers[x.id]), ok=d.filter(x=>P.answers[x.id].last).length; return {l, tot:l.length, done:d.length, acc:d.length?Math.round(ok/d.length*100):null}; }
+function bancaCard(){
+  const b=bancaStats(x=>x.banca==="IBGP");
+  return `<div class="card"><span class="tag w4">Banca IBGP</span><h3 style="margin:8px 0 4px">${b.tot} questões de provas reais da IBGP</h3>
+  <p class="muted" style="margin-top:0">${b.done} feitas${b.acc!==null?` · ${b.acc}% de acerto`:""}. É a banca do seu concurso: veja as pegadinhas típicas.</p>
+  <button class="btn acc" onclick="startBanca('IBGP')">Treinar só IBGP</button><button class="btn sec" onclick="go('banca')">Perfil da banca e outras bancas</button></div>`;
+}
+function startBanca(b){ const l=b==="IBGP"?QS.filter(x=>x.banca==="IBGP"):QS.filter(x=>x.banca===b); const pend=l.filter(x=>!(P.answers[x.id]&&P.answers[x.id].last)); startQuiz(shuffle(pend.length?pend:l), "Banca "+b); }
+function vBanca(){
+  const b=bancaStats(x=>x.banca==="IBGP"), por={}; b.l.forEach(x=>por[x.s]=(por[x.s]||0)+1);
+  const cont={}; QS.forEach(x=>{ if(x.bancaTipo==="prova") cont[x.banca]=(cont[x.banca]||0)+1; });
+  const outras=Object.entries(cont).filter(([k])=>k!=="IBGP").sort((a,c)=>c[1]-a[1]);
+  const tipo=t=>QS.filter(x=>x.bancaTipo===t).length;
+  let h=`<div class="card"><span class="tag w4">Sua banca</span><h3 style="margin:8px 0 4px">IBGP: o que esperar</h3>
+  <p class="muted" style="margin-top:0">Instituto Brasileiro de Gestão e Pesquisa. Padrões observados nas provas de guarda de Betim (2022) e Jacutinga (2019), nas provas da Prefeitura de São João del-Rei (2021) e nas questões IBGP do banco.</p>
+  ${IBGP_PERFIL.map(([t,d])=>`<div style="margin-top:12px"><b>${esc(t)}</b><div class="muted">${esc(d)}</div></div>`).join("")}
+  <p class="muted">No app: ${ORDER.filter(s=>por[s]).map(s=>`${SUBJ[s].n} ${por[s]}`).join(" · ")}.</p>
+  <button class="btn acc" onclick="startBanca('IBGP')">Treinar só IBGP (${b.tot})</button></div>
+  <div class="card"><b>De onde vêm as questões do app</b>
+  <div class="mod" style="cursor:default"><div><div class="t">Provas reais da IBGP</div></div><div class="pill">${b.tot}</div></div>
+  <div class="mod" style="cursor:default"><div><div class="t">Provas reais de outras bancas</div></div><div class="pill">${outras.reduce((a,c)=>a+c[1],0)}</div></div>
+  <div class="mod" style="cursor:default"><div><div class="t">Provas reais, banca não informada na fonte</div></div><div class="pill">${tipo("sem-banca")}</div></div>
+  <div class="mod" style="cursor:default"><div><div class="t">Simulados do Vale Concursos</div></div><div class="pill">${tipo("simulado")}</div></div>
+  <div class="mod" style="cursor:default"><div><div class="t">Inéditas no formato IBGP</div><div class="muted">escritas para o app a partir da lei e do edital</div></div><div class="pill">${tipo("inedita")}</div></div></div>
+  <div class="card"><b>Treinar por outra banca</b><p class="muted" style="margin-top:4px">Bancas diferentes cobram o mesmo assunto de jeitos diferentes. Bom para variar depois de dominar a IBGP.</p>
+  ${outras.filter(([,n])=>n>=5).map(([k,n])=>`<div class="mod" onclick="startBanca('${esc(k)}')"><div><div class="t">${esc(k)}</div></div><div class="pill">${n}</div></div>`).join("")}
+  <p class="muted">Bancas com menos de 5 questões ficam só na trilha normal.</p></div>`;
+  $("app").innerHTML=h;
+}
 function fmt(d){ const [y,m,dd]=d.split("-"); return dd+"/"+m; }
 function startMod(k){ const [s,t]=k.split("|"); startQuiz(QS.filter(x=>x.s===s&&x.t===t), t); }
 // ---------- Quiz ----------
@@ -103,7 +135,7 @@ function renderQ(){
   const c=cur, x=c.list[c.i], ord=c.order[c.i], picked=c.picks[c.i];
   const exam = c.mode==="sim";
   let h=`<div class="qmeta">${esc(c.title)} · ${c.i+1}/${c.list.length}${exam?` · <span class="timer" id="tm"></span>`:''}</div>
-  <div class="card"><div class="qmeta"><span class="tag ${SUBJ[x.s].w==4?'w4':''}">${SUBJ[x.s].n}</span> ${esc(x.t)}</div><div class="qtext">${esc(x.text)}</div>`;
+  <div class="card"><div class="qmeta"><span class="tag ${SUBJ[x.s].w==4?'w4':''}">${SUBJ[x.s].n}</span> ${esc(x.t)} ${bancaTag(x)}</div><div class="qtext">${esc(x.text)}</div>`;
   ord.forEach((oi,pos)=>{
     let cls="";
     if(picked!==undefined && !exam){ if(oi===x.a) cls="right"; else if(oi===picked) cls="wrong"; }
