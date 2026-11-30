@@ -11,6 +11,27 @@ Regras deste arquivo:
 
 ---
 
+## 30/11/2026 (Chat, conta do Fred): classificação das questões por banca
+
+Notion: pendente
+
+Total: 1081 questões (sem mudança)
+
+Linha de registro: 30/11/2026 (Chat, conta do Fred): questões classificadas por banca (94 IBGP), treino "Só IBGP", perfil da banca e filtro por banca no painel; total 1081
+
+O que foi feito:
+- Classificação automática pela fonte de cada questão (questoes/99b-bancas.js): 94 IBGP, 314 de outras 60 bancas (FGV 59, CEBRASPE 30, FCC 29, VUNESP 27, AOCP 24, CONSULPLAN 21, FUNDATEC 18, IDECAN 17 e outras), 108 de provas reais cuja fonte não traz a banca, 61 dos simulados do Vale e 459 inéditas no formato IBGP.
+- IBGP por matéria: Informática 57, Raciocínio Lógico 18, Legislação 17, Específicos 1, Conhecimentos Gerais 1, Português 0.
+- App: etiqueta da banca na questão, cartão "Treinar só IBGP" no início, tela com o perfil da IBGP (10 padrões observados nas provas lidas) e treino por outras bancas.
+- Painel /admin: filtro e coluna de banca, banca no detalhe da questão e quadro "Por banca".
+- validate.js confere que toda questão tem banca; test.py testa o treino IBGP e o filtro do painel.
+
+Onde parou: as 108 questões sem banca na fonte (quase todas de Português, muitas de prefeituras e câmaras de MG) podem ser pesquisadas uma a uma; Português ainda não tem nenhuma questão real da IBGP.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 29/11/2026 (Chat, conta do Fred): painel administrativo em /admin
 
 Notion: pendente

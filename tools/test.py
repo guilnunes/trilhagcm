@@ -55,6 +55,14 @@ try:
         sim = pg.evaluate("cur.list.length")
         check(sim == 30, f"simulado com {sim} questões em vez de 30")
         news = pg.evaluate("NEWS[0].titulo")
+        # ---- bancas ----
+        nib = pg.evaluate("QS.filter(x=>x.banca==='IBGP').length")
+        check(nib >= 90, f"só {nib} questões IBGP")
+        pg.evaluate("go('home')"); check("Treinar só IBGP" in pg.inner_text("#app"), "cartão da banca IBGP não aparece no início")
+        pg.evaluate("go('banca')"); check("Comando em caixa alta" in pg.inner_text("#app"), "perfil da IBGP não abriu")
+        pg.evaluate("startBanca('IBGP')"); check(pg.evaluate("cur.list.every(x=>x.banca==='IBGP')"), "treino IBGP trouxe questão de outra banca")
+        check("IBGP" in pg.inner_text("#app"), "etiqueta da banca não aparece na questão")
+        pg.evaluate("endQuiz()")
         # ---- admin no app do estudante: estuda normalmente, sem área administrativa ----
         tot0 = pg.evaluate("QS.length")
         pg.evaluate("logout()"); pg.fill("#u", "admin"); pg.fill("#pw", "revisa@gcm26"); pg.evaluate("doLogin()"); pg.wait_for_timeout(400)
@@ -92,6 +100,7 @@ try:
         check(r.get(u[2], {}).get("st") == "recusada" and r[u[2]].get("perfil") == "admin" and r[u[2]].get("motivo") == "teste", "registro da recusa incompleto")
         pa.evaluate("nav('morto')"); pa.wait_for_timeout(100); check("teste" in pa.inner_text("#view"), "arquivo morto não mostra a recusada")
         pa.evaluate("nav('hist')"); pa.wait_for_timeout(100); check(pa.evaluate("histLista().length") == 3, "histórico não tem os 3 registros")
+        pa.evaluate("bancoFiltro({banca:'IBGP'})"); pa.wait_for_timeout(150); check(pa.evaluate("bancoLista().length") == nib, "filtro do painel por banca falhou")
         pa.evaluate("bancoFiltro({st:'editada'})"); pa.wait_for_timeout(150); check(pa.evaluate("bancoLista().length") == 1, "filtro do banco por situação falhou")
         # outro aparelho, perfil comum: lê o banco e aplica
         pg2 = ctx.new_page(); pg2.on("pageerror", lambda e: errs.append(str(e)))
