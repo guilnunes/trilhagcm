@@ -13,7 +13,7 @@ Regras deste arquivo:
 
 ## 30/11/2026 (Chat, conta do Fred): classificação das questões por banca
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1081 questões (sem mudança)
 
@@ -34,7 +34,7 @@ Problemas de configuração: nenhum.
 
 ## 29/11/2026 (Chat, conta do Fred): painel administrativo em /admin
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1081 questões (sem mudança)
 
@@ -55,7 +55,7 @@ Problemas de configuração: nenhum.
 
 ## 29/11/2026 (Chat, conta do Fred): perfil admin e área "Questões a revisar"
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1081 questões (sem mudança)
 
@@ -76,7 +76,7 @@ Problemas de configuração: nenhum.
 
 ## 28/11/2026 (Chat, conta do Fred): lote 23, questões de provas anteriores da IBGP
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Lote: 23 (questoes/23-ibgp-provas-anteriores.js)
 
@@ -99,7 +99,7 @@ Problemas de configuração: nenhum.
 
 ## 28/11/2026 (Chat, conta do Fred): marcação das questões elaboradas para revisão
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1043 questões (sem mudança)
 
@@ -116,7 +116,7 @@ Problemas de configuração: nenhum.
 
 ## 28/11/2026 (Chat, conta do Fred): lote 22, Direitos Humanos, Primeiros Socorros, Conhecimentos Gerais de SJDR e Lei 5.038 (aulas do Vale), fechamento
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1043 questões (esp 188, leg 281, por 174, rl 132, inf 177, cg 91)
 
@@ -138,7 +138,7 @@ Problemas de configuração: o download direto do texto da Lei 5.038 pela área 
 
 ## 28/11/2026 (Chat, conta do Fred): lotes 20 e 21, Informática, Português, Raciocínio Lógico e Matemática (aulas do Vale)
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 1023 questões (esp 179, leg 276, por 174, rl 132, inf 177, cg 85)
 
@@ -158,7 +158,7 @@ Problemas de configuração: nenhum.
 
 ## 28/11/2026 (Chat, conta do Fred): lotes 18 e 19, Penal geral, CPP, CF, Administrativo e leis federais (aulas do Vale)
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 981 questões (esp 179, leg 276, por 165, rl 121, inf 155, cg 85)
 
@@ -179,7 +179,7 @@ Problemas de configuração: nenhum.
 
 ## 28/11/2026 (Chat, conta do Fred): lote 17, Código Penal (aulas do Vale sem questões)
 
-Notion: pendente
+Notion: lançado em 01/12/2026
 
 Total: 927 questões (esp 166, leg 235, por 165, rl 121, inf 155, cg 85)
 
