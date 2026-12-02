@@ -1,12 +1,13 @@
 // ===== Classificação por banca (roda depois de todos os lotes) =====
 // x.banca: banca principal da questão; x.bancas: todas as bancas citadas na fonte; x.bancaTipo: prova | sem-banca | simulado | inedita
 // Regras: a banca sai do campo src ("Baseada em questão BANCA, órgão, ano; BANCA2, ..."). Quando a fonte só traz o órgão
-// (ex.: "Pref. Floraí/PR, 2024"), a banca fica como não identificada. Simulados do Vale e questões sem fonte são autorais.
+// (ex.: "Pref. Manaus, 2024"), a banca fica como não identificada. Em 02/12/2026 a banca de 64 dessas fontes foi
+// conferida no acervo do PCI Concursos (órgão + ano com uma só organizadora) e em notícias do edital, e entrou no src. Simulados do Vale e questões sem fonte são autorais.
 const BANCA_NOME = {
   "VUNESP": "VUNESP", "CEBRASPE": "CEBRASPE", "CONSULPLAN": "CONSULPLAN", "INSTITUTO CONSULPLAN": "CONSULPLAN",
   "AOCP": "AOCP", "INSTITUTO AOCP": "AOCP", "OBJETIVA": "OBJETIVA", "CESGRANRIO": "CESGRANRIO",
   "AVANÇA SP": "AVANÇA SP", "AVANÇASP": "AVANÇA SP", "AVANÇA": "AVANÇA SP", "FUNDAÇÃO CETREDE": "CETREDE", "CETREDE": "CETREDE",
-  "CETRO": "CETRO", "FCM": "FCM/CEFET-MG", "FCM/CEFET-MG": "FCM/CEFET-MG", "INSTITUTO ACCESS": "INSTITUTO ACCESS"
+  "CETRO": "CETRO", "INSTITUTO MAIS": "INSTITUTO MAIS", "INSTITUTO FÊNIX": "INSTITUTO FÊNIX", "FCM": "FCM/CEFET-MG", "FCM/CEFET-MG": "FCM/CEFET-MG", "INSTITUTO ACCESS": "INSTITUTO ACCESS"
 };
 const ORGAO_SEM_BANCA = /^(Pref\.|Câmara|Polícia|Corpo de Bombeiros|DEPEN|DETRAN|CORE\/|TCE\/|TJ\/|MPE\/|SEFAZ|IPE Saúde|IPHAN|IPEA|IMBEL|APPGG|de concurso)/i;
 const BANCA_INFO = {
@@ -41,6 +42,7 @@ const IBGP_PERFIL = [
   ["Dados da cidade", "População do IBGE em faixas (\"maior que 90 mil e menor que 95 mil\"), mesorregião, municípios vizinhos, história e símbolos. Dados mudam: estude pela fonte mais recente."],
   ["Informática com versão", "Windows 10 e Office com versão no enunciado (Word 2016, Excel 2010), atalhos da versão em português (Ctrl+G alinha à direita), em que guia fica cada comando, e-mail e tipos de malware."],
   ["Raciocínio lógico com cara de serviço", "Rondas, escalas e frota da guarda: dia da semana de uma data, casa dos pombos, conjuntos, combinatória, MMC e sistemas simples, além de condicional, negação e quantificadores."],
-  ["Português de um texto só", "Um texto longo (artigo ou reportagem) sustenta quase todo o bloco: sentido de palavras no contexto, pontuação, orações subordinadas, vozes verbais, concordância e crase."],
+  ["Português de um texto só", "Um texto longo (artigo ou reportagem) sustenta quase todo o bloco. Várias questões saem só do título (tempo verbal, sujeito, predicado, voz verbal, termo como \"nos oceanos\") e outras perguntam se o texto é informativo, verbal e na norma culta. O resto: sentido de palavras, pontuação, orações subordinadas, pronomes (cujo, que relativo), crase e acentuação."],
+  ["\"Mesma regra\" de acentuação", "Quando a IBGP pede palavras acentuadas pela mesma regra, ela agrupa pela sílaba tônica: o trio certo costuma ser todo de proparoxítonas, ou todo de paroxítonas mesmo com terminações diferentes (média, níveis, oxigênio)."],
   ["Rótulo pode estar errado", "A banca já escreveu \"Código Penal\" numa questão de prisão preventiva, que é do CPP. Julgue pelo conteúdo. Questões anuladas e gabarito alterado depois de recurso são comuns: confira o gabarito pós-recurso."]
 ];

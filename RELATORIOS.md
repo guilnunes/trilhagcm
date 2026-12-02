@@ -11,6 +11,28 @@ Regras deste arquivo:
 
 ---
 
+## 02/12/2026 (Chat, conta do Fred): bancas identificadas e lote 24 (Português da IBGP)
+
+Notion: pendente
+
+Lote: 24 (questoes/24-ibgp-portugues.js)
+
+Total: 1106 questões (esp 189, leg 295, por 199, rl 149, inf 182, cg 92), +25
+
+Linha de registro: 02/12/2026 (Chat, conta do Fred): banca identificada em 90 de 108 questões sem banca e lote 24 com 25 questões de Português da IBGP; IBGP passa de 94 para 119; total 1106
+
+O que foi feito:
+- Questões sem banca: para cada órgão e ano da fonte, conferi as organizadoras no acervo do PCI Concursos e, nos órgãos estaduais e federais, em notícias do edital. Só entrou banca quando havia uma única organizadora naquele ano. 90 questões ganharam banca (CONSULPLAN 21, FGV 9, FUNDATEC 7, AOCP 6, VUNESP 6 e outras); nenhuma era da IBGP. Ficaram 18 sem confirmação (Manaus, Recife, Joinville, Iúna, Fortaleza, Boa Vista, PC/SC, PM/RN, CORE/CE e prefeituras pequenas).
+- Lote 24: 25 questões de Português baseadas nas provas da IBGP de São João del-Rei 2021 (Almoxarife, Técnico de Contabilidade e Advogado), Betim 2022 e Jacutinga 2019, com o ponto gramatical da banca e frases novas, para funcionar sem o texto-base.
+- Perfil da IBGP: novos padrões de Português (questões tiradas do título do texto e a regra de \"mesma regra\" de acentuação).
+- IBGP no banco: 119 (Informática 57, Português 25, Raciocínio Lógico 18, Legislação 17, Específicos 1, Conhecimentos Gerais 1).
+
+Onde parou: há mais cadernos da IBGP no PCI (prefeituras de MG de 2015 a 2021) com Português para aproveitar, se quiser mais.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 30/11/2026 (Chat, conta do Fred): classificação das questões por banca
 
 Notion: lançado em 01/12/2026

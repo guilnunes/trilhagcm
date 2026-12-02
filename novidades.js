@@ -1,5 +1,13 @@
 // Novidades: a entrada mais recente fica no topo. Cada nova adição ao app ganha um id novo (maior que o anterior).
 const NEWS = [
+  { id: 20, data: "02/12/2026", titulo: "+25 questões de Português da IBGP e bancas identificadas",
+    itens: [
+      "25 questões de Português no estilo das provas da IBGP (São João del-Rei 2021, Betim 2022, Jacutinga 2019)",
+      "Treino \"Só IBGP\" agora com 119 questões, incluindo Português",
+      "Banca descoberta para 90 questões que estavam sem banca",
+      "Perfil da IBGP com as pegadinhas de Português, como a de \"mesma regra\" de acentuação"
+    ],
+    total: 1106 },
   { id: 19, data: "30/11/2026", titulo: "Questões classificadas por banca",
     itens: [
       "Cada questão de prova real mostra a banca; as da IBGP, banca do seu concurso, ganham etiqueta amarela",

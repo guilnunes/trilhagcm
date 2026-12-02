@@ -18,7 +18,7 @@ q("rl",1,"Lógica proposicional",
 ["Todas são sentenças abertas.","Apenas III é sentença aberta.","Apenas I e III são sentenças abertas.","Apenas I é sentença aberta."],2,
 "Sentença aberta tem termo indeterminado (variável), e por isso não dá para dizer se é verdadeira ou falsa. Em I, 'ela' não identifica ninguém; em III, x e y são variáveis. II identifica o sujeito e é proposição.",
 "Pronome sem referente ('ele', 'ela', 'alguém') ou variável (x) = sentença aberta.",
-[],["rl0"]); SRC("Pref. Irauçuba, 2022");
+[],["rl0"]); SRC("CONSULPAM, Pref. Irauçuba, 2022");
 
 q("rl",1,"Lógica proposicional",
 "São proposições: I. Brasília é a capital do Brasil. II. 4 + 3 = 7. III. Estude para ser aprovado! IV. Todo número par é divisível por 2.",
@@ -32,28 +32,28 @@ q("rl",1,"Lógica proposicional",
 ["do terceiro excluído.","da identidade.","da não contradição.","da ambiguidade."],2,
 "Não contradição: não pode ser V e F ao mesmo tempo. Terceiro excluído: ou é V ou é F, não há terceira opção. Identidade: uma proposição verdadeira é sempre verdadeira.",
 "Não contradição = 'não as duas'. Terceiro excluído = 'não existe terceira'.",
-[],["rl0"]); SRC("Pref. São José dos Basílios, 2023");
+[],["rl0"]); SRC("FUNATEC, Pref. São José dos Basílios, 2023");
 
 q("rl",1,"Negação",
 "A negação da proposição 'Está quente em Paraí' é:",
 ["Está frio em Paraí.","Se está quente em Paraí, então chove.","Está quente em Paraí ou frio.","Não é verdade que está quente em Paraí."],3,
 "Para negar uma proposição simples, acrescenta-se 'não' ou 'não é verdade que'. Antônimo (frio) não é negação: pode não estar quente nem frio (morno).",
 "Negar não é usar o contrário: 'não quente' não é o mesmo que 'frio'.",
-[],["rl0","rl2"]); SRC("Pref. Paraí, 2019");
+[],["rl0","rl2"]); SRC("FUNDATEC, Pref. Paraí, 2019");
 
 q("rl",1,"Lógica proposicional",
 "Para que a proposição p ∧ ¬q seja FALSA:",
 ["basta que p seja verdadeira ou que q seja falsa.","basta que p seja falsa ou que q seja verdadeira.","é necessário que p seja verdadeira e q seja falsa.","é necessário que p seja falsa e q seja verdadeira."],1,
 "A conjunção só é verdadeira quando as duas partes são verdadeiras (p V e ¬q V, ou seja, q F). Para ser falsa, basta uma parte falsa: p falsa OU ¬q falsa (q verdadeira).",
 "Conjunção (e): uma parte falsa já derruba tudo.",
-[],["rl0","vrl"]); SRC("Pref. Santana do Parnaíba, 2022");
+[],["rl0","vrl"]); SRC("Instituto Mais, Pref. Santana do Parnaíba, 2022");
 
 q("rl",1,"Lógica proposicional",
 "Para que a proposição ¬p ∨ ¬q seja FALSA:",
 ["basta que p ou q seja verdadeira.","basta que p ou q seja falsa.","é necessário que p e q sejam verdadeiras.","é necessário que p e q sejam falsas."],2,
 "A disjunção (ou) só é falsa quando as duas partes são falsas: ¬p F e ¬q F, isto é, p V e q V.",
 "Disjunção (ou): só é falsa se tudo for falso.",
-[],["rl0"]); SRC("Pref. Santana do Parnaíba, 2022");
+[],["rl0"]); SRC("Instituto Mais, Pref. Santana do Parnaíba, 2022");
 
 /* Aula 01: estruturas lógicas II (precedência, tradução e tabela-verdade) */
 q("rl",1,"Lógica proposicional",
@@ -61,21 +61,21 @@ q("rl",1,"Lógica proposicional",
 ["a negação (¬q).","a disjunção (∨).","a conjunção (∧).","a condicional (→)."],0,
 "Ordem de precedência: negação, depois conjunção, disjunção, condicional e, por último, bicondicional. Os parênteses sempre vêm antes de tudo.",
 "Negação primeiro; condicional e bicondicional por último.",
-[],["rl1"]); SRC("Pref. Farroupilha, 2018");
+[],["rl1"]); SRC("IDIB, Pref. Farroupilha, 2018");
 
 q("rl",1,"Lógica proposicional",
 "Sendo p: Ana fala inglês; q: Ana fala alemão; r: Ana fala português, a forma simbólica de 'É falso que Ana fala alemão ou português, mas não fala inglês' é:",
 ["¬q ∨ ¬r ∧ ¬p","¬(q ∨ r) ∧ p","¬((q ∨ r) ∧ ¬p)","¬((q ∨ r) ∧ p)"],2,
 "'Mas' equivale a 'e'. A frase interna é '(alemão ou português) e não inglês' = (q ∨ r) ∧ ¬p. O 'é falso que' nega tudo: ¬((q ∨ r) ∧ ¬p).",
 "MAS, CONTUDO, PORÉM = conjunção (e).",
-[],["rl1","vrl"]); SRC("Pref. Irauçuba, 2022");
+[],["rl1","vrl"]); SRC("CONSULPAM, Pref. Irauçuba, 2022");
 
 q("rl",1,"Lógica proposicional",
 "Sendo p: Eu estudo para um concurso; q: Eu me dedico com afinco, a proposição 'Ao estudar para um concurso, eu me dedico com afinco' tem a estrutura:",
 ["p ∧ q","p ↔ q","p ∨ q","p → q"],3,
 "Não há conectivo explícito, mas o sentido é 'quando (se) estudo, então me dedico': condicional. Expressões como 'quando', 'sempre que', 'ao' + infinitivo costumam indicar p → q.",
 "'Quando', 'sempre que', 'toda vez que', 'caso': condicional.",
-[],["rl1"]); SRC("Pref. São Cristóvão, 2023");
+[],["rl1"]); SRC("CEBRASPE, Pref. São Cristóvão, 2023");
 
 q("rl",1,"Equivalências",
 "Uma proposição equivalente a 'Você faltou com a verdade' é:",
@@ -111,7 +111,7 @@ q("rl",1,"Equivalências",
 ["A prova está difícil e Antônio não será aprovado.","Se Antônio for aprovado, então a prova não está difícil.","A prova está fácil e Antônio foi aprovado.","Se a prova não está difícil, então Antônio será aprovado."],1,
 "Contrapositiva: p → q equivale a ¬q → ¬p. Aqui, p → ¬a vira a → ¬p: 'Se Antônio for aprovado, então a prova não está difícil'. Negar os dois lados sem inverter (última alternativa) NÃO é equivalente.",
 "Contrapositiva: inverte E nega. Só negar ou só inverter não vale.",
-[],["rl2","vrl"]); SRC("Pref. Bagé, 2020");
+[],["rl2","vrl"]); SRC("FUNDATEC, Pref. Bagé, 2020");
 
 q("rl",1,"Equivalências",
 "Equivale a 'Se o oficial faltou ao serviço, então a instrução foi cancelada':",
@@ -125,35 +125,35 @@ q("rl",1,"Equivalências",
 ["Marcos não cozinha ou não lava a louça.","Marcos não cozinha ou lava a louça.","Se Marcos não lava a louça, então ele cozinha.","Se Marcos lava a louça, então ele cozinha."],0,
 "c → ¬l equivale a ¬c ∨ ¬l: 'Marcos não cozinha ou não lava a louça'. A contrapositiva seria 'Se lava a louça, então não cozinha'.",
 "Mantenha a segunda parte exatamente como está (aqui ela já tem 'não').",
-[],["rl2"]); SRC("Pref. Santana do Parnaíba, 2023");
+[],["rl2"]); SRC("Instituto Mais, Pref. Santana do Parnaíba, 2023");
 
 q("rl",1,"Negação",
 "Sabe-se que NÃO é verdade que 'o policial de serviço pode dormir e pode usar a viatura para fins pessoais'. Logo:",
 ["O policial pode dormir ou pode usar a viatura para fins pessoais.","O policial não pode dormir ou não pode usar a viatura para fins pessoais.","O policial pode dormir ou não pode usar a viatura.","O policial não pode dormir e não pode usar a viatura."],1,
 "Lei de De Morgan: ¬(p ∧ q) equivale a ¬p ∨ ¬q. Nega as duas partes e troca 'e' por 'ou'.",
 "Negação do 'e': nega tudo e troca por 'ou'. Negação do 'ou': nega tudo e troca por 'e'.",
-[],["rl2","vrl"]); SRC("Polícia Militar/CE, 2023");
+[],["rl2","vrl"]); SRC("IDECAN, Polícia Militar/CE, 2023");
 
 q("rl",1,"Negação",
 "A negação de 'Estou doente e, se o médico permite, então viajo' é:",
 ["Estou doente e o médico permite e não viajo.","Não estou doente ou o médico permite e não viajo.","Não estou doente e o médico permite e viajo.","Estou doente ou o médico não permite."],1,
 "A sentença é d ∧ (m → v). Negação: ¬d ∨ ¬(m → v), e ¬(m → v) = m ∧ ¬v. Resultado: 'Não estou doente OU (o médico permite e não viajo)'.",
 "Negação da condicional: mantém a primeira E nega a segunda (MANÉ).",
-[],["rl2"]); SRC("Corpo de Bombeiros/SC, 2023");
+[],["rl2"]); SRC("CONSULPLAN, Corpo de Bombeiros/SC, 2023");
 
 q("rl",1,"Equivalências",
 "Uma proposição equivalente a 'Adriano é pai se, e somente se, Giuliano é filho' é:",
 ["Se Giuliano não é filho, então Adriano não é pai, e se Adriano não é pai, então Giuliano não é filho.","Adriano é pai e Giuliano não é filho.","Ou Adriano é pai, ou Giuliano é filho.","Se Adriano é pai, então Giuliano é filho (apenas)."],0,
 "p ↔ q equivale a (p → q) ∧ (q → p), ou à forma com as contrapositivas: (¬q → ¬p) ∧ (¬p → ¬q). Uma única condicional não basta. 'Ou... ou...' (disjunção exclusiva) é a NEGAÇÃO da bicondicional.",
 "Bicondicional = ida e volta. 'Ou... ou...' = negação dela.",
-[],["rl2"]); SRC("APPGG Pref. São Paulo, 2023");
+[],["rl2"]); SRC("VUNESP, APPGG Pref. São Paulo, 2023");
 
 q("rl",1,"Negação",
 "A negação de 'João passa no concurso se, e somente se, João estuda' é:",
 ["João não passa no concurso se, e somente se, João não estuda.","João não passa e João não estuda.","Ou João passa no concurso, ou João estuda.","Se João passa no concurso, então João estuda."],2,
 "A negação da bicondicional é a disjunção exclusiva: 'ou p, ou q' (exatamente uma é verdadeira). Também vale 'p ↔ ¬q'. Negar os dois lados mantendo o ↔ dá uma proposição equivalente à original, não a negação.",
 "¬(p ↔ q) = ou p, ou q = p ↔ ¬q.",
-[],["rl2"]); SRC("Pref. Vila Lângaro, 2019");
+[],["rl2"]); SRC("FUNDATEC, Pref. Vila Lângaro, 2019");
 
 q("rl",1,"Negação",
 "Numa auditoria, a regra é: 'Se um relatório apresenta inconsistências, então ele deve ser revisado'. A negação dessa regra é:",
@@ -175,35 +175,35 @@ q("rl",2,"Quantificadores",
 ["Todo professor de estatística não é professor de lógica.","Nenhum professor de estatística é professor de lógica.","Nenhum professor de lógica é professor de estatística.","Existe professor de estatística que não é professor de lógica."],3,
 "Para negar 'todo A é B', basta um contraexemplo: 'existe (algum, pelo menos um) A que não é B'. 'Nenhum' é o exagero oposto, não a negação.",
 "Negação de TODO: ALGUM... NÃO. Negação de NENHUM: ALGUM.",
-[],["rl3","vrl"]); SRC("IPE Saúde, 2022");
+[],["rl3","vrl"]); SRC("FUNDATEC, IPE Saúde, 2022");
 
 q("rl",2,"Quantificadores",
 "A negação de 'Nenhuma cobra voa' é:",
 ["Pelo menos uma cobra voa.","Todas as cobras voam.","Alguns animais que voam não são cobras.","Nenhuma cobra deixa de voar."],0,
 "'Nenhum A é B' é negado por 'algum (pelo menos um) A é B'. 'Todas voam' é mais do que a negação exige.",
 "Negar 'nenhum' = mostrar que existe pelo menos um.",
-[],["rl3"]); SRC("SEFAZ/ES, 2022");
+[],["rl3"]); SRC("FGV, SEFAZ/ES, 2022");
 
 q("rl",2,"Quantificadores",
 "Se é FALSA a afirmação 'Existem insetos que não são pretos', então é verdade que:",
 ["nenhum inseto é preto.","todo inseto é preto.","todos os animais pretos são insetos.","nem todos os insetos são pretos."],1,
 "Se a frase é falsa, vale a sua negação. Negar 'existe A que não é B' resulta em 'todo A é B': todo inseto é preto.",
 "Frase falsa? Escreva a negação e ela será a verdade.",
-[],["rl3"]); SRC("MPE/AL, 2018");
+[],["rl3"]); SRC("FGV, MPE/AL, 2018");
 
 q("rl",2,"Quantificadores",
 "O avô disse: 'Com óculos, todas as fotos são nítidas'. Se a frase é FALSA, conclui-se que:",
 ["sem óculos, todas as fotos são nítidas.","com óculos, nenhuma foto é nítida.","sem óculos, há fotos que não são nítidas.","com óculos, há pelo menos uma foto que não é nítida."],3,
 "A condição 'com óculos' fica igual; nega-se só o 'todas são nítidas', que vira 'pelo menos uma não é nítida'. Mudar para 'sem óculos' é trocar o assunto.",
 "Mantenha o cenário da frase; negue apenas o quantificador.",
-[],["rl3"]); SRC("Câmara de Taubaté, 2022");
+[],["rl3"]); SRC("FGV, Câmara de Taubaté, 2022");
 
 q("rl",2,"Quantificadores",
 "Uma afirmação logicamente equivalente a 'Todo baiano é um homem feliz' é:",
 ["Todo homem feliz é baiano.","Um homem que não é feliz não é baiano.","Quem não é baiano não é feliz.","Algum baiano não é feliz."],1,
 "'Todo A é B' equivale a 'se é A, então é B', cuja contrapositiva é 'se não é B, então não é A': quem não é feliz não é baiano. Inverter ('todo feliz é baiano') não é equivalente.",
 "Todo A é B = Se não é B, não é A.",
-[],["rl3"]); SRC("MPE/BA, 2017");
+[],["rl3"]); SRC("FGV, MPE/BA, 2017");
 
 /* Aula 04: argumentação */
 q("rl",2,"Argumentos",
@@ -218,14 +218,14 @@ q("rl",2,"Argumentos",
 ["Rita e Tiago vão ao festival.","Tiago e Rita não vão.","Se Tiago não for, Rita vai.","Se Rita for ao festival, Tiago não vai."],3,
 "'Ana vai ou Rita não vai' equivale a 'se Rita vai, então Ana vai' (r → a). 'Se Tiago for, Ana não vai' tem contrapositiva 'se Ana vai, Tiago não vai' (a → ¬t). Encadeando: r → a → ¬t, logo r → ¬t.",
 "Transforme 'ou' em 'se... então' e encadeie as condicionais.",
-[],["rl4","rl2"]); SRC("Pref. Penedo, 2023");
+[],["rl4","rl2"]); SRC("COPEVE/UFAL, Pref. Penedo, 2023");
 
 q("rl",2,"Argumentos",
 "Premissas: P1: Se o desperdício é evitado e as pessoas são conscientes, então o lixo nas ruas diminui. P2: O lixo nas ruas não diminuiu. Uma conclusão válida é:",
 ["O desperdício foi evitado ou as pessoas foram conscientes.","O desperdício não foi evitado ou as pessoas não foram conscientes.","O desperdício não foi evitado e as pessoas não foram conscientes.","As pessoas foram conscientes."],1,
 "Modus tollens: de (d ∧ p) → l e ¬l, conclui-se ¬(d ∧ p), que por De Morgan é ¬d ∨ ¬p. Não dá para afirmar que as DUAS coisas falharam, só que pelo menos uma falhou.",
 "Consequente falso derruba o antecedente inteiro; se ele era um 'e', vira 'ou' negado.",
-[],["rl4","rl2"]); SRC("Corpo de Bombeiros/SC, 2023");
+[],["rl4","rl2"]); SRC("CONSULPLAN, Corpo de Bombeiros/SC, 2023");
 
 q("rl",2,"Argumentos",
 "Analise: I. Se chove, a rua fica molhada. A rua está molhada. Logo, choveu. II. Se A ganha, B perde. B perdeu. Logo, A ganhou. III. Se estudo, passo na prova. Não passei. Logo, não estudei. Quantos argumentos são válidos?",
