@@ -17,6 +17,7 @@ O login é só para separar o progresso de cada pessoa no aparelho. Não é segu
 ## Bancas
 
 - `questoes/99b-bancas.js` roda depois de todos os lotes e preenche `banca`, `bancas` e `bancaTipo` de cada questão a partir do campo `src` ("Baseada em questão BANCA, órgão, ano; BANCA2, ..."). Tipos: `prova` (banca conhecida), `sem-banca` (a fonte só cita o órgão), `simulado` (Vale) e `inedita` (sem `src`).
+- Em 02/12/2026 a banca de 90 questões sem banca na fonte foi conferida no acervo do PCI Concursos (órgão + ano com uma só organizadora) e em notícias de edital, e entrou no `SRC(...)`; ficaram 18 sem confirmação.
 - Lote novo de prova real precisa ter a banca no começo do `src`, senão cai em "Banca não identificada". Grafias diferentes da mesma banca se resolvem em `BANCA_NOME`.
 - O mesmo arquivo guarda `IBGP_PERFIL`, o perfil da banca mostrado no app (tela Perfil da banca).
 - No app: etiqueta da banca na questão, cartão "Treinar só IBGP" no início e tela com perfil da IBGP e treino por outras bancas. No painel /admin: filtro e coluna de banca e quadro "Por banca".
