@@ -55,6 +55,7 @@ O login é só para separar o progresso de cada pessoa no aparelho. Não é segu
 | tools/test.py | Teste do app no navegador com Playwright (roda no CI) |
 | .github/workflows/validar.yml | CI: roda validate.js e test.py em todo push e pull request |
 | sw.js, manifest.webmanifest, icons/ | PWA (instalação e uso offline) |
+| icons/og.png | Imagem da prévia do link (WhatsApp e outros), feita pelo Gangway (`gangway.py preview trilhagcm`); sem nomes nem senhas |
 
 ## Como acrescentar questões
 
