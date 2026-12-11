@@ -4,7 +4,7 @@
 // Todos os usuários LEEM esse arquivo ao abrir o app (sem senha, o repositório é público).
 // Só quem tem um token do GitHub com permissão de escrita no repositório GRAVA nele (o admin configura o token no próprio aparelho).
 // Enquanto não há token ou internet, as revisões ficam na fila deste aparelho e são enviadas depois.
-const USERS = { guarda: "sjdr2026", admin: "revisa@gcm26" };   // login simples (não é segurança real; gravar no banco exige token do GitHub)
+const USERS = { guarda: "sjdr2026", brenda: "foco@gcm26", admin: "revisa@gcm26" };   // login simples (não é segurança real; gravar no banco exige token do GitHub)
 const ADMINS = new Set(["admin"]);
 const REV_REPO = { owner: "guilnunes", repo: "trilhagcm", branch: "dados", path: "revisoes.json" };
 const REV_API = `https://api.github.com/repos/${REV_REPO.owner}/${REV_REPO.repo}/contents/${REV_REPO.path}`;
