@@ -4,6 +4,8 @@
 const VALE_ELAB_INI = QS.length;
 // ELAB marca as questões elaboradas desde a última chamada: revisar, lote, arquivo, data de criação e base usada (aparecem na área do admin).
 var ELAB_INI = QS.length;
+// OCULTAR marca a questão logo acima: ela some do app do estudante enquanto a revisão estiver pendente e volta quando o admin aprovar ou editar no painel.
+function OCULTAR(motivo) { QS[QS.length - 1].ocultar = motivo; }
 function ELAB(lote, arq, data, base) { QS.slice(ELAB_INI).forEach(x => { x.revisar = true; x.lote = lote; x.arq = arq; x.criada = data; x.base = base; }); ELAB_INI = QS.length; }
 
 /* Aula do Vale: Homicídio, art. 121 */

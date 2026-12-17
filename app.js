@@ -20,6 +20,7 @@ const PHASES = [
 // ---------- Data prep ----------
 const cnt = {};
 QS.forEach(x=>{cnt[x.s]=(cnt[x.s]||0)+1; x.id=x.s+"-"+cnt[x.s];});
+revOcultar = true;   // questões marcadas com OCULTAR(...) não aparecem para o estudante até o admin aprovar ou editar
 revInit();   // aplica o banco de revisões (revisoes.js): edições valem, recusadas saem de QS e vão para o arquivo morto
 const byId = Object.fromEntries(QS_ALL.map(x=>[x.id,x]));
 // ---------- State ----------
