@@ -56,6 +56,7 @@ q("esp",3,"Primeiros Socorros: suporte básico de vida",
 "Em criança e bebê, com dois socorristas, usa-se 15:2; com um socorrista, 30:2, como no adulto. No bebê, as compressões são feitas com dois dedos ou com os polegares envolvendo o tórax, com cerca de 4 cm de profundidade.",
 "Criança com dois socorristas: 15:2.",
 [],["va_gOpkdMWG7J"]);
+OCULTAR("comentário ensina a técnica de dois dedos no bebê, abandonada pelas diretrizes da AHA de 2025");
 
 /* Aula do Vale: Emergências clínicas 03 e 04 */
 q("esp",3,"Primeiros Socorros: emergências clínicas",
@@ -127,6 +128,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 120: 25 dias úteis e consecutivos, sem prejuízo da remuneração, conforme a escala de cada secretaria, organizada em dezembro para o ano seguinte. Por necessidade do serviço, podem-se acumular até 2 períodos. A redação original falava em 30 dias consecutivos.",
 "Redação atual: 25 dias úteis.",
 ["l5038"],["va_a4RK2M33en"]);
+OCULTAR("texto da Lei 5.038/2014 com a redação da Lei 5.617/2019 não conferido no site da Câmara");
 
 q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "O adicional por tempo de serviço do servidor efetivo de São João del-Rei é de:",
@@ -134,6 +136,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 102, com a redação da Lei 5.617/2019: 10% sobre o vencimento básico a cada 5 anos de exercício em cargo efetivo do município, sem limite máximo. O limite de 6 quinquênios era da redação original.",
 "Atenção: o limite de 6 quinquênios caiu em 2019.",
 ["l5038"],["va_a4RK2M33en"]);
+OCULTAR("texto da Lei 5.038/2014 com a redação da Lei 5.617/2019 não conferido no site da Câmara");
 
 q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "A licença para tratar de interesses particulares, no Estatuto dos Servidores de São João del-Rei:",
@@ -141,6 +144,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 144. O servidor deve aguardar em exercício, por até 30 dias, a concessão; a licença é negada se o afastamento for inconveniente ao interesse público, e interrompe a contagem do tempo de serviço.",
 "Interesse particular: estável, sem remuneração, a critério da Administração.",
 ["l5038"],["va_a4RK2M33en"]);
+OCULTAR("texto da Lei 5.038/2014 com a redação da Lei 5.617/2019 não conferido no site da Câmara");
 
 q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Pelo Estatuto dos Servidores de São João del-Rei, após 5 anos de exercício em cargo efetivo, o servidor estável tem direito a licença-prêmio de:",
@@ -148,6 +152,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 150. Para gozá-la, o servidor precisa ter nota superior a 60% em todas as avaliações de desempenho do período. Horas extras, adicional noturno, insalubridade e gratificações de comissão não entram no cálculo da remuneração da licença.",
 "5 anos = 3 meses de licença-prêmio.",
 ["l5038"],["va_a4RK2M33en"]);
+OCULTAR("texto da Lei 5.038/2014 com a redação da Lei 5.617/2019 não conferido no site da Câmara");
 
 q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "No Estatuto dos Servidores de São João del-Rei, a ação disciplinar prescreve em:",
@@ -155,6 +160,7 @@ q("leg",3,"Lei 5.038/2014: Estatuto dos Servidores",
 "Art. 193. O prazo corre da data em que o fato se tornou conhecido. Se a infração também for crime, aplicam-se os prazos da lei penal. A abertura de sindicância ou processo disciplinar interrompe a prescrição.",
 "5 anos, 2 anos, 180 dias.",
 ["l5038"],["va_a4RK2M33en"]);
+OCULTAR("texto da Lei 5.038/2014 com a redação da Lei 5.617/2019 não conferido no site da Câmara");
 
 // Questões dos lotes 17 a 22 foram elaboradas para o app (não são de prova). Ficam marcadas até serem revisadas pelo perfil admin no app (área "Questões a revisar").
 // A marca não aparece para o estudante; o perfil admin revisa essas questões na área "Questões a revisar".

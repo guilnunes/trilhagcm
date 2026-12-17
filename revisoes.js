@@ -14,6 +14,7 @@ let REV = { versao: 1, atualizado: null, revisoes: {} };   // cópia do banco (�
 let REV_PEND = {};          // revisões feitas neste aparelho ainda não enviadas
 let revSync = { st: "", busy: false };
 let onRevChange = null;     // cada tela define o que fazer quando o banco muda
+let revOcultar = false;     // o app do estudante liga: questões marcadas com OCULTAR(...) ficam fora do estudo enquanto a revisão estiver pendente (o painel /admin vê todas)
 
 const isAdmin = () => typeof user !== "undefined" && ADMINS.has(user);
 function hashTxt(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); }
@@ -43,10 +44,13 @@ function applyRev() {
     Object.assign(x, x._base, { opts: x._base.opts.slice() });
     if (r && r.campos) Object.assign(x, r.campos, r.campos.opts ? { opts: r.campos.opts.slice() } : {});
     x.rev = r || null;
-    if (!(r && r.st === "recusada")) QS.push(x);
+    if (r && r.st === "recusada") return;
+    if (revOcultar && isOculta(x)) return;
+    QS.push(x);
   });
 }
 const isPend = x => x.revisar && (!x.rev || x.rev.st === "pendente");
+const isOculta = x => !!x.ocultar && isPend(x);   // marcada para revisão e ainda não aprovada nem editada pelo admin
 
 // ---------- Leitura do banco (todos os usuários) ----------
 async function revPull() {
@@ -125,7 +129,8 @@ function revLine(r) {
 function origemTxt(x) {
   if (!x.revisar) return x.src ? x.src : "Questão do banco (não elaborada pelo Claude)";
   const aula = (x.ec || []).find(c => c && /vale-concursos/.test(c[1]));
-  return `Elaborada pelo Claude no lote ${x.lote || "?"} (${x.arq || "?"})` + (aula ? `, a partir da aula "${aula[0].replace(/^Vale: /, "")}" do Vale Concursos` : "") + (x.base ? `. Base: ${x.base}` : "");
+  return `Elaborada pelo Claude no lote ${x.lote || "?"} (${x.arq || "?"})` + (aula ? `, a partir da aula "${aula[0].replace(/^Vale: /, "")}" do Vale Concursos` : "") + (x.base ? `. Base: ${x.base}` : "") +
+    (isOculta(x) ? `. OCULTA DO ESTUDANTE até ser aprovada ou editada: ${x.ocultar}` : "");
 }
 
 // Estatísticas da revisão (usadas pelo painel)

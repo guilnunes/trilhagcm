@@ -65,6 +65,11 @@ try:
         pg.evaluate("endQuiz()")
         # ---- admin no app do estudante: estuda normalmente, sem área administrativa ----
         tot0 = pg.evaluate("QS.length")
+        # ---- questões ocultas: OCULTAR(...) tira do estudo do estudante enquanto a revisão estiver pendente ----
+        oc = pg.evaluate("QS_ALL.filter(x=>x.ocultar).map(x=>x.uid)")
+        check(len(oc) == 6, f"{len(oc)} questões marcadas como ocultas (esperado 6)")
+        check(pg.evaluate("QS.every(x=>!x.ocultar)"), "questão oculta apareceu no estudo do estudante")
+        check(tot0 == pg.evaluate("QS_ALL.length") - 6, "o estudo do estudante não tirou só as 6 ocultas")
         pg.evaluate("logout()"); pg.fill("#u", "admin"); pg.fill("#pw", "revisa@gcm26"); pg.evaluate("doLogin()"); pg.wait_for_timeout(400)
         pg.evaluate("typeof closeNews==='function'&&closeNews()")
         check(pg.evaluate("isAdmin()"), "login do admin no app não funcionou")
@@ -78,6 +83,8 @@ try:
         check(pa.evaluate("user===null"), "perfil comum entrou no painel admin")
         pa.fill("#lu", "admin"); pa.fill("#lp", "revisa@gcm26"); pa.evaluate("admLogin()"); pa.wait_for_timeout(500)
         check(pa.evaluate("user==='admin'"), "login no painel não funcionou")
+        adm0 = pa.evaluate("QS.length")
+        check(adm0 == tot0 + 6, "o painel admin não mostra as questões ocultas")
         pend0 = pa.evaluate("revCounts().pend")
         check(pend0 == 143, f"pendentes no início: {pend0} (esperado 143)")
         check(pa.evaluate("QS_ALL.every(x=>x.arquivo)"), "questão sem lote de origem no painel")
@@ -92,7 +99,7 @@ try:
         pa.fill("#e_text", "ENUNCIADO AJUSTADO NO TESTE"); pa.select_option("#e_a", "3"); pa.evaluate("salvarEdicao()"); pa.wait_for_timeout(400)
         pa.evaluate("closeQ()"); pa.evaluate(f"filaSel='{u[2]}';vFila()"); pa.fill(f"#mot_{u[2]}", "teste"); pa.evaluate(f"acRecusar('{u[2]}')"); pa.wait_for_timeout(500)
         check(pa.evaluate("revCounts().pend") == pend0 - 3, "contagem de pendentes não caiu 3")
-        check(pa.evaluate("QS.length") == tot0 - 1, "questão recusada continuou no banco de estudo")
+        check(pa.evaluate("QS.length") == adm0 - 1, "questão recusada continuou no banco de estudo")
         check(pa.evaluate("Object.keys(REV_PEND).length") == 0, "revisões não foram enviadas ao banco")
         r = BANCO["doc"]["revisoes"]
         check(len(r) == 3, f"banco simulado com {len(r)} revisões em vez de 3")
@@ -102,11 +109,16 @@ try:
         pa.evaluate("nav('hist')"); pa.wait_for_timeout(100); check(pa.evaluate("histLista().length") == 3, "histórico não tem os 3 registros")
         pa.evaluate("bancoFiltro({banca:'IBGP'})"); pa.wait_for_timeout(150); check(pa.evaluate("bancoLista().length") == nib, "filtro do painel por banca falhou")
         pa.evaluate("bancoFiltro({st:'editada'})"); pa.wait_for_timeout(150); check(pa.evaluate("bancoLista().length") == 1, "filtro do banco por situação falhou")
+        # aprovar uma oculta no painel devolve a questão ao estudo
+        pa.evaluate(f"acAprovar('{oc[0]}')"); pa.wait_for_timeout(400)
+        check(BANCO["doc"]["revisoes"].get(oc[0], {}).get("st") == "aprovada", "aprovação da questão oculta não foi gravada")
         # outro aparelho, perfil comum: lê o banco e aplica
         pg2 = ctx.new_page(); pg2.on("pageerror", lambda e: errs.append(str(e)))
         pg2.add_init_script("localStorage.clear()")
         pg2.goto(f"http://127.0.0.1:{PORT}/index.html"); pg2.fill("#u", "guarda"); pg2.fill("#pw", "sjdr2026"); pg2.evaluate("doLogin()"); pg2.wait_for_timeout(1200)
-        check(pg2.evaluate("QS.length") == tot0 - 1, "outro aparelho não aplicou a recusa do banco")
+        check(pg2.evaluate("QS.length") == tot0, "outro aparelho não aplicou a recusa e a aprovação do banco")
+        check(pg2.evaluate(f"QS.some(x=>x.uid==='{oc[0]}')"), "questão oculta aprovada não voltou ao estudo")
+        check(pg2.evaluate("QS.filter(x=>x.ocultar).length") == 1, "questões ocultas ainda pendentes apareceram no estudo")
         check(pg2.evaluate(f"QS_ALL.find(x=>x.uid==='{u[1]}').text") == "ENUNCIADO AJUSTADO NO TESTE", "outro aparelho não aplicou a edição")
         b.close()
 finally:

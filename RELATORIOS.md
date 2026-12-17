@@ -11,6 +11,25 @@ Regras deste arquivo:
 
 ---
 
+## 17/12/2026 (Claude Duet): 6 questões ocultas do estudante até a revisão
+
+Notion: pendente
+
+Total: 1106 questões no banco; 1100 no estudo do estudante enquanto as 6 ocultas estiverem pendentes
+
+Linha de registro: 17/12/2026 (Claude Duet): conferência dos gabaritos dos lotes 17 a 22 (138 de 143 conferidas, nenhum gabarito errado) e 6 questões ocultas do estudante até a revisão pelo admin
+
+O que foi feito:
+- Nova marca OCULTAR(motivo) (questoes/17-vale-penal.js), posta logo depois da questão. Enquanto a questão estiver pendente no banco de revisões, ela sai do app do estudante; o painel /admin continua mostrando, com o motivo na origem. Quando o admin aprova ou edita, ela volta ao estudo sozinha, sem novo deploy.
+- Marcadas no lote 22: a questão de RCP em criança e bebê (o gabarito 15:2 está certo, mas o comentário ensina a técnica de dois dedos no bebê, abandonada pelas diretrizes da AHA de 2025) e as 5 da Lei 5.038/2014 (férias, adicional por tempo de serviço, licença para interesses particulares, licença-prêmio e prescrição), cujo texto com a redação da Lei 5.617/2019 não pôde ser conferido no site da Câmara.
+- Comentário sugerido para a questão de RCP, para colar no editor do painel: "Em criança e bebê, com dois socorristas, usa-se 15:2; com um socorrista, 30:2, como no adulto. No bebê, as compressões são feitas com os dois polegares envolvendo o tórax ou com a base de uma das mãos (as diretrizes de 2025 abandonaram a técnica de dois dedos), com cerca de 4 cm de profundidade."
+
+Onde parou: as 5 da Lei 5.038 esperam a conferência do texto da lei; a de RCP volta ao estudo assim que o comentário for editado no painel.
+
+Problemas de configuração: nenhum.
+
+---
+
 ## 02/12/2026 (Chat, conta do Fred): bancas identificadas e lote 24 (Português da IBGP)
 
 Notion: pendente

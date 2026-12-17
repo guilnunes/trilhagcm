@@ -32,6 +32,7 @@ O login é só para separar o progresso de cada pessoa no aparelho. Não é segu
 - O banco é o arquivo `revisoes.json` no ramo `dados` (fora da `main` protegida). Todo aparelho lê esse arquivo ao abrir o app e aplica as revisões. Gravar exige um token do GitHub (fine-grained, só este repositório, Contents: leitura e escrita) salvo no navegador do admin, na tela Sincronização e ajustes. Sem token ou sem internet, as revisões ficam na fila do navegador e são enviadas depois.
 - A chave de cada questão no banco é um hash de matéria + enunciado + alternativas originais (`uid` em `revisoes.js`). Não altere no arquivo do lote o texto de uma questão que já tem revisão registrada; se for preciso, leve o ajuste para o lote e apague o registro correspondente em `revisoes.json` no mesmo dia.
 - Para consolidar revisões no código, use `revisoes.json` do ramo `dados`, não `REVISAO.md` (lista estática).
+- Questão com dúvida séria: ponha `OCULTAR("motivo")` logo depois dela no lote. Enquanto estiver pendente, ela some do app do estudante (o painel continua mostrando, com o motivo na origem) e volta sozinha quando o admin aprovar ou editar.
 
 ## Estrutura
 
