@@ -89,5 +89,5 @@ q(materia, fase, "Tópico", "Enunciado", ["A", "B", "C", "D"], indiceCorreto,
 1. Trabalhar num branch (`lote-NN-materia`), nunca direto na `main`
 2. `python3 tools/build.py`, `node tools/validate.js` e `python3 tools/test.py` precisam passar
 3. Abrir pull request para `main`; o CI repete as duas verificações
-4. Com o CI verde, fazer merge (squash). O GitHub Pages publica sozinho
+4. Fazer merge (squash). O GitHub Pages publica sozinho
 5. Acrescentar o relatório da sessão no topo de `RELATORIOS.md`, no mesmo pull request do lote (ou no último, se o lote foi publicado em partes), com "Notion: pendente"
